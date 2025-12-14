@@ -365,14 +365,25 @@ export default function InvitationCard({
                     transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
                     className="absolute -inset-6 bg-gradient-to-l from-cyan-400/20 via-violet-500/30 to-fuchsia-400/20 blur-2xl rounded-full"
                   />
+                  {/* Skeleton placeholder */}
+                  <div className="absolute inset-0 flex items-center justify-center">
+                    <div className="w-[300px] h-[60px] bg-white/10 rounded animate-pulse" />
+                  </div>
                   <Image
                     src="/text.png"
                     alt={eventConfig.title}
                     width={400}
                     height={100}
-                    className="relative max-w-full h-auto my-2"
+                    className="relative max-w-full h-auto my-2 transition-opacity duration-500"
                     priority
                     unoptimized
+                    onLoad={(e) => {
+                      const img = e.currentTarget;
+                      img.style.opacity = '1';
+                      const skeleton = img.previousElementSibling as HTMLElement;
+                      if (skeleton) skeleton.style.display = 'none';
+                    }}
+                    style={{ opacity: 0 }}
                   />
                 </div>
 
