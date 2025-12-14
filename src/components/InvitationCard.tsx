@@ -3,13 +3,13 @@
 import { eventConfig } from "@/lib/config";
 import { AnimatePresence, motion, useInView } from "framer-motion";
 import {
-    Calendar,
-    ChevronDown,
-    Mail,
-    MapPin,
-    Sparkles,
-    Volume2,
-    VolumeX
+  Calendar,
+  ChevronDown,
+  Mail,
+  MapPin,
+  Sparkles,
+  Volume2,
+  VolumeX
 } from "lucide-react";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
@@ -177,10 +177,10 @@ export default function InvitationCard({
             >
               <div className="bg-white border-2 border-[#3949AB]/20 shadow-2xl p-10 text-center relative overflow-hidden hover:border-[#3949AB]/40 transition-colors">
                 {/* Corner decorations */}
-                <div className="absolute top-4 left-4 w-10 h-10 border-l-2 border-t-2 border-[#3949AB]/30" />
-                <div className="absolute top-4 right-4 w-10 h-10 border-r-2 border-t-2 border-[#3949AB]/30" />
-                <div className="absolute bottom-4 left-4 w-10 h-10 border-l-2 border-b-2 border-[#3949AB]/30" />
-                <div className="absolute bottom-4 right-4 w-10 h-10 border-r-2 border-b-2 border-[#3949AB]/30" />
+                <div className="absolute top-4 left-4 w-5 h-5 border-l-2 border-t-2 border-[#3949AB]/30" />
+                <div className="absolute top-4 right-4 w-5 h-5 border-r-2 border-t-2 border-[#3949AB]/30" />
+                <div className="absolute bottom-4 left-4 w-5 h-5 border-l-2 border-b-2 border-[#3949AB]/30" />
+                <div className="absolute bottom-4 right-4 w-5 h-5 border-r-2 border-b-2 border-[#3949AB]/30" />
 
                 {/* Logos */}
                 <div className="flex justify-center gap-4 mb-6">
@@ -239,49 +239,78 @@ export default function InvitationCard({
             {/* Audio Control */}
             <AudioControl shouldPlay={playAudio} />
 
-            {/* Hero Section */}
-            <section className="min-h-screen flex flex-col items-center justify-center px-6 py-16 relative overflow-hidden">
-              {/* Rich background layers */}
-              <div className="absolute inset-0 bg-gradient-to-b from-[#3949AB]/8 via-[#5C6BC0]/3 to-white" />
+            {/* Hero Section - Dark Theme */}
+            <section className="min-h-screen flex flex-col items-center justify-center px-6 py-16 relative overflow-hidden bg-[#3a3370]">
+              {/* Rich background - dark gradient */}
+              <div className="absolute inset-0 bg-gradient-to-b from-[#4a5099] via-[#3a3370] to-[#2d2557]" />
               
               {/* Decorative pattern overlay */}
               <div 
-                className="absolute inset-0 opacity-[0.03]"
+                className="absolute inset-0 opacity-10"
                 style={{
-                  backgroundImage: `url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%233949AB' stroke-width='1'%3E%3Cpath d='M0 0l40 40M40 0l40 40M0 40l40 40M40 40l40 40' stroke-opacity='.3'/%3E%3C/g%3E%3C/svg%3E")`,
+                  backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23fff' stroke-width='1'%3E%3Ccircle cx='30' cy='30' r='20' stroke-opacity='.2'/%3E%3Ccircle cx='30' cy='30' r='10' stroke-opacity='.15'/%3E%3C/g%3E%3C/svg%3E")`,
                 }}
               />
               
-              {/* Floating decorative circles */}
+              {/* Floating decorative elements */}
               <motion.div
-                animate={{ y: [-20, 20, -20], rotate: [0, 180, 360] }}
+                animate={{ y: [-25, 25, -25], x: [-8, 8, -8] }}
+                transition={{ duration: 18, repeat: Infinity, ease: "easeInOut" }}
+                className="absolute top-16 left-[8%] w-40 h-40 border-2 border-white/10 rounded-full"
+              />
+              <motion.div
+                animate={{ y: [20, -20, 20], rotate: [0, 360] }}
+                transition={{ duration: 30, repeat: Infinity, ease: "linear" }}
+                className="absolute top-32 right-[10%] w-28 h-28 border border-white/15 rounded-full"
+              />
+              <motion.div
+                animate={{ y: [-15, 15, -15], scale: [1, 1.1, 1] }}
+                transition={{ duration: 12, repeat: Infinity, ease: "easeInOut" }}
+                className="absolute bottom-32 left-[15%] w-24 h-24 bg-[#3949AB]/20 rounded-full blur-md"
+              />
+              <motion.div
+                animate={{ y: [15, -15, 15] }}
+                transition={{ duration: 15, repeat: Infinity, ease: "easeInOut" }}
+                className="absolute bottom-48 right-[8%] w-32 h-32 bg-[#5C6BC0]/15 rounded-full blur-md"
+              />
+              
+              {/* Animated 4-pointed stars */}
+              <motion.div
+                animate={{ rotate: [0, 360], scale: [1, 1.2, 1] }}
                 transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
-                className="absolute top-20 left-[10%] w-32 h-32 border border-[#3949AB]/10 rounded-full"
-              />
+                className="absolute top-24 left-[25%]"
+              >
+                <svg className="w-6 h-6 text-white/20 fill-current" viewBox="0 0 24 24">
+                  <path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5L12 0Z" />
+                </svg>
+              </motion.div>
               <motion.div
-                animate={{ y: [20, -20, 20], rotate: [360, 180, 0] }}
+                animate={{ rotate: [360, 0], scale: [1, 1.3, 1] }}
                 transition={{ duration: 25, repeat: Infinity, ease: "linear" }}
-                className="absolute top-40 right-[15%] w-20 h-20 border border-[#3949AB]/10 rounded-full"
-              />
+                className="absolute bottom-36 right-[22%]"
+              >
+                <svg className="w-8 h-8 text-white/15 fill-current" viewBox="0 0 24 24">
+                  <path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5L12 0Z" />
+                </svg>
+              </motion.div>
               <motion.div
-                animate={{ y: [-10, 10, -10] }}
-                transition={{ duration: 15, repeat: Infinity, ease: "linear" }}
-                className="absolute bottom-40 left-[20%] w-16 h-16 bg-[#3949AB]/5 rounded-full blur-sm"
-              />
-              <motion.div
-                animate={{ y: [10, -10, 10] }}
-                transition={{ duration: 18, repeat: Infinity, ease: "linear" }}
-                className="absolute bottom-60 right-[10%] w-24 h-24 bg-[#5C6BC0]/5 rounded-full blur-sm"
-              />
+                animate={{ rotate: [0, -360] }}
+                transition={{ duration: 30, repeat: Infinity, ease: "linear" }}
+                className="absolute top-1/2 left-[5%]"
+              >
+                <svg className="w-4 h-4 text-white/25 fill-current" viewBox="0 0 24 24">
+                  <path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5L12 0Z" />
+                </svg>
+              </motion.div>
               
               {/* Corner decorations */}
-              <div className="absolute top-8 left-8 w-24 h-24 border-l-2 border-t-2 border-[#3949AB]/20" />
-              <div className="absolute top-8 right-8 w-24 h-24 border-r-2 border-t-2 border-[#3949AB]/20" />
-              <div className="absolute bottom-8 left-8 w-24 h-24 border-l-2 border-b-2 border-[#3949AB]/20" />
-              <div className="absolute bottom-8 right-8 w-24 h-24 border-r-2 border-b-2 border-[#3949AB]/20" />
+              <div className="absolute top-6 left-6 w-14 h-14 border-l-2 border-t-2 border-white/20" />
+              <div className="absolute top-6 right-6 w-14 h-14 border-r-2 border-t-2 border-white/20" />
+              <div className="absolute bottom-6 left-6 w-14 h-14 border-l-2 border-b-2 border-white/20" />
+              <div className="absolute bottom-6 right-6 w-14 h-14 border-r-2 border-b-2 border-white/20" />
               
               {/* Radial glow behind content */}
-              <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-gradient-radial from-[#3949AB]/5 via-transparent to-transparent rounded-full blur-3xl" />
+              <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] bg-gradient-radial from-[#3949AB]/20 via-transparent to-transparent rounded-full blur-3xl" />
               
               <motion.div
                 initial={{ opacity: 0, y: 30 }}
@@ -289,43 +318,81 @@ export default function InvitationCard({
                 transition={{ duration: 0.8 }}
                 className="text-center max-w-2xl relative z-10"
               >
-                {/* Logos */}
-                <div className="flex justify-center gap-6 mb-8">
-                  <Image
-                    src="/logo-ctut.png"
-                    alt="CTUT Logo"
-                    width={80}
-                    height={80}
-                    className="rounded-full shadow-lg"
-                  />
-                  <Image
-                    src="/logo-bookclub.png"
-                    alt="BookClub Logo"
-                    width={80}
-                    height={80}
-                    className="rounded-full shadow-lg"
-                  />
+                {/* Logos with glow */}
+                <div className="flex justify-center gap-8 mb-10">
+                  <div className="relative">
+                    <div className="absolute -inset-3 bg-[#3949AB]/30 rounded-full blur-xl" />
+                    <Image
+                      src="/logo-ctut.png"
+                      alt="CTUT Logo"
+                      width={90}
+                      height={90}
+                      className="relative rounded-full shadow-2xl ring-2 ring-white/20"
+                    />
+                  </div>
+                  <div className="relative">
+                    <div className="absolute -inset-3 bg-[#3949AB]/30 rounded-full blur-xl" />
+                    <Image
+                      src="/logo-bookclub.png"
+                      alt="BookClub Logo"
+                      width={90}
+                      height={90}
+                      className="relative rounded-full shadow-2xl ring-2 ring-white/20"
+                    />
+                  </div>
                 </div>
 
-                <p className="text-[#3949AB] text-xs tracking-[0.3em] uppercase mb-2 font-medium">
+                <p className="text-white text-xs tracking-[0.3em] uppercase font-medium">
                   {eventConfig.fullTitle}
                 </p>
 
-                <h1 className="text-4xl md:text-5xl text-gray-800 font-light mb-6" style={{ fontFamily: "serif" }}>
-                  {eventConfig.title}
-                </h1>
+                {/* Title image with colorful cloud effect */}
+                <div className="relative">
+                  {/* Colorful cloud glow behind */}
+                  <motion.div
+                    animate={{ 
+                      opacity: [0.4, 0.6, 0.4],
+                      scale: [1, 1.05, 1]
+                    }}
+                    transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+                    className="absolute -inset-8 bg-gradient-to-r from-pink-500/30 via-purple-500/40 to-blue-500/30 blur-3xl rounded-full"
+                  />
+                  <motion.div
+                    animate={{ 
+                      opacity: [0.3, 0.5, 0.3],
+                      x: [-5, 5, -5]
+                    }}
+                    transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
+                    className="absolute -inset-6 bg-gradient-to-l from-cyan-400/20 via-violet-500/30 to-fuchsia-400/20 blur-2xl rounded-full"
+                  />
+                  <Image
+                    src="/text.png"
+                    alt={eventConfig.title}
+                    width={400}
+                    height={100}
+                    className="relative max-w-full h-auto my-2"
+                    priority
+                    unoptimized
+                  />
+                </div>
 
-                <div className="w-24 h-0.5 bg-[#3949AB] mx-auto mb-8" />
+                <div className="flex items-center justify-center gap-4 mb-8">
+                  <div className="w-16 h-px bg-gradient-to-r from-transparent to-white/40" />
+                  <svg className="w-5 h-5 text-[#8C9EFF] fill-current" viewBox="0 0 24 24">
+                    <path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5L12 0Z" />
+                  </svg>
+                  <div className="w-16 h-px bg-gradient-to-l from-transparent to-white/40" />
+                </div>
 
-                <p className="text-[#3949AB] text-xs tracking-[0.2em] uppercase mb-3">
+                <p className="text-white/70 text-xs tracking-[0.2em] uppercase mb-3">
                   Trân trọng kính mời
                 </p>
 
-                <h2 className="text-3xl md:text-4xl text-gray-800 font-light mb-2" style={{ fontFamily: "serif" }}>
+                <h2 className="text-3xl md:text-4xl text-white font-light mb-2" style={{ fontFamily: "serif" }}>
                   {guestName}
                 </h2>
                 {(guestPosition || studentId) && (
-                  <p className="text-gray-500">
+                  <p className="text-white/50">
                     {guestPosition || `MSSV: ${studentId}`}
                   </p>
                 )}
@@ -341,7 +408,7 @@ export default function InvitationCard({
                 <motion.div
                   animate={{ y: [0, 8, 0] }}
                   transition={{ repeat: Infinity, duration: 1.5 }}
-                  className="text-[#3949AB]/50"
+                  className="text-white/40"
                 >
                   <ChevronDown className="w-8 h-8" />
                 </motion.div>
@@ -406,17 +473,58 @@ export default function InvitationCard({
             </section>
 
             {/* 8 Years Timeline Section */}
-            <section className="py-20 px-6 bg-white">
-              <div className="max-w-5xl mx-auto">
+            <section className="py-24 px-6 relative overflow-hidden bg-gradient-to-b from-[#3949AB] via-[#3949AB]/90 to-[#5C6BC0]">
+              {/* Decorative elements */}
+              <div 
+                className="absolute inset-0 opacity-10"
+                style={{
+                  backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23fff' stroke-width='1'%3E%3Ccircle cx='30' cy='30' r='20' stroke-opacity='.3'/%3E%3Ccircle cx='30' cy='30' r='10' stroke-opacity='.2'/%3E%3C/g%3E%3C/svg%3E")`,
+                }}
+              />
+              
+              {/* Floating circles */}
+              <motion.div
+                animate={{ y: [-15, 15, -15], x: [-5, 5, -5] }}
+                transition={{ duration: 12, repeat: Infinity, ease: "easeInOut" }}
+                className="absolute top-10 left-[8%] w-24 h-24 border-2 border-white/20 rounded-full"
+              />
+              <motion.div
+                animate={{ y: [15, -15, 15] }}
+                transition={{ duration: 15, repeat: Infinity, ease: "easeInOut" }}
+                className="absolute top-16 right-[10%] w-16 h-16 bg-white/10 rounded-full blur-sm"
+              />
+              <motion.div
+                animate={{ scale: [1, 1.2, 1], opacity: [0.1, 0.2, 0.1] }}
+                transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
+                className="absolute bottom-16 left-[15%] w-12 h-12 bg-white/10 rounded-full"
+              />
+              <motion.div
+                animate={{ y: [-10, 10, -10] }}
+                transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
+                className="absolute bottom-20 right-[5%] w-20 h-20 border border-white/15 rounded-full"
+              />
+              
+              <div className="max-w-5xl mx-auto relative z-10">
                 <ScrollReveal>
-                  <div className="text-center mb-16">
-                    <p className="text-[#3949AB] text-xs tracking-[0.3em] uppercase mb-4 font-medium">
-                      Hành trình 8 năm
-                    </p>
-                    <h3 className="text-3xl md:text-4xl text-gray-800 font-light" style={{ fontFamily: "serif" }}>
+                  <div className="text-center">
+                    <div className="inline-flex items-center gap-3 px-6 py-2 bg-white/10 backdrop-blur-sm rounded-full mb-6">
+                      <svg className="w-4 h-4 text-white/80 fill-current" viewBox="0 0 24 24">
+                        <path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5L12 0Z" />
+                      </svg>
+                      <p className="text-white/90 text-xs tracking-[0.3em] uppercase font-medium">
+                        Hành trình 8 năm
+                      </p>
+                      <svg className="w-4 h-4 text-white/80 fill-current" viewBox="0 0 24 24">
+                        <path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5L12 0Z" />
+                      </svg>
+                    </div>
+                    <h3 className="text-white font-light mb-4 whitespace-nowrap" style={{ fontFamily: "serif", fontSize: "clamp(1.5rem, 5vw, 3rem)" }}>
                       Kể từ ngày thành lập
                     </h3>
-                    <div className="w-16 h-0.5 bg-[#3949AB]/30 mx-auto mt-4" />
+                    <p className="text-white/70 text-lg max-w-md mx-auto">
+                      2018 - 2026
+                    </p>
+                    <div className="w-24 h-1 bg-gradient-to-r from-transparent via-white/50 to-transparent mx-auto mt-6" />
                   </div>
                 </ScrollReveal>
               </div>

@@ -20,6 +20,11 @@ export const metadata: Metadata = {
     "Thiệp mời điện tử Lễ Kỷ Niệm CLB Sinh viên yêu thích sách - ĐH Kỹ thuật Công nghệ Cần Thơ",
   keywords: ["BookClub", "CTUT", "Thiệp mời", "CLB Sách", "Cần Thơ"],
   authors: [{ name: "BookClub CTUT" }],
+  icons: {
+    icon: "/logo-bookclub.png",
+    shortcut: "/logo-bookclub.png",
+    apple: "/logo-bookclub.png",
+  },
   openGraph: {
     title: "Thiệp Mời | CLB Sinh viên yêu thích sách",
     description: "Thiệp mời điện tử Lễ Kỷ Niệm CLB",
