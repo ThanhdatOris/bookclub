@@ -10,7 +10,8 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
-model Guest {
+model GuestSN8 {
+  @@map("guest_sn8")
   id         Int      @id @default(autoincrement())
   slug       String   @unique // Mã định danh dùng cho URL (VD: k5-nguyen-van-a)
   salutation String?  // Xưng hô (VD: Đồng chí, Thầy ThS, Bạn...)

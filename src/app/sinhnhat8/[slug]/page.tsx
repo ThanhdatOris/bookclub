@@ -10,7 +10,7 @@ interface PageProps {
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
-  const guest = await prisma.guest.findUnique({
+  const guest = await prisma.guestSN8.findUnique({
     where: { slug },
   });
 
@@ -29,7 +29,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       title: `${eventConfig.title} - ${eventConfig.fullTitle}`,
       description: `Thiệp mời ${eventConfig.title} dành cho ${guest.fullName}`,
       type: "website",
-      url: `${baseUrl}/${slug}`,
+      url: `${baseUrl}/sinhnhat8/${slug}`,
       siteName: eventConfig.fullTitle,
       images: [
         {
@@ -52,7 +52,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 export default async function GuestPage({ params }: PageProps) {
   const { slug } = await params;
 
-  const guest = await prisma.guest.findUnique({
+  const guest = await prisma.guestSN8.findUnique({
     where: { slug },
   });
 
@@ -62,7 +62,7 @@ export default async function GuestPage({ params }: PageProps) {
 
   // Mark as opened if first time
   if (!guest.isOpened) {
-    await prisma.guest.update({
+    await prisma.guestSN8.update({
       where: { slug },
       data: { isOpened: true },
     });

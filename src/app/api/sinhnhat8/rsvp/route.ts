@@ -13,7 +13,7 @@ export async function POST(request: Request) {
       );
     }
 
-    const guest = await prisma.guest.update({
+    const guest = await prisma.guestSN8.update({
       where: { slug },
       data: {
         confirmed: Boolean(confirmed),

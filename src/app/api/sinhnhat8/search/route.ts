@@ -13,7 +13,7 @@ export async function GET(request: NextRequest) {
   }
 
   try {
-    const guest = await prisma.guest.findFirst({
+    const guest = await prisma.guestSN8.findFirst({
       where: {
         studentId: {
           contains: studentId.trim(),
