@@ -5,31 +5,43 @@ const guests = [
     slug: "test-guest",
     fullName: "Nguyễn Văn A",
     studentId: "2211001",
-    position: "Thành viên CLB K8",
+    position: "Thành Viên CLB",
   },
   {
-    slug: "k5-tran-thi-b",
-    fullName: "Trần Thị B",
-    studentId: "2111002",
-    position: "Cựu Chủ nhiệm K5",
+    slug: "hndau",
+    fullName: "Huỳnh Nhật Đấu",
+    studentId: null,
+    position: "Phó chủ tịch HSV Khóa IV, Trưởng Ban cố vấn CLB",
   },
   {
-    slug: "k8-le-van-c",
-    fullName: "Lê Văn C",
-    studentId: "2411003",
-    position: null, // Will display studentId instead
+    slug: "mytiendethuong",
+    fullName: "Mai Thị Mỹ Tiên",
+    studentId: "CNTP2211061",
+    position: "Thủ Quỹ, Ủy Viên CLB", // Will display studentId instead if null
   },
   {
-    slug: "k6-pham-thi-d",
-    fullName: "Phạm Thị D",
-    studentId: "2011004",
-    position: "Cựu Phó Chủ nhiệm K6",
+    slug: "ntloc",
+    fullName: "Ngô Tấn Lộc",
+    studentId: "QLCN2211021",
+    position: "Chủ Nhiệm CLB",
   },
   {
-    slug: "k7-hoang-van-e",
-    fullName: "Hoàng Văn E",
+    slug: "lvlinh",
+    fullName: "Lê Vi Linh",
     studentId: null, // External guest without studentId
-    position: "Đại diện Đoàn trường",
+    position: "Phó Chủ Nhiệm CLB",
+  },
+  {
+    slug: "ntphat",
+    fullName: "Nguyễn Tấn Phát",
+    studentId: null,
+    position: "Phó Chủ Nhiệm CLB",
+  },
+  {
+    slug: "ntdat",
+    fullName: "Nguyễn Thành Đạt",
+    studentId: "HTTT2211003",
+    position: "Phó Chủ Nhiệm CLB",
   },
 ];
 
@@ -37,7 +49,7 @@ async function main() {
   console.log("🌱 Seeding database...");
 
   for (const guest of guests) {
-    await prisma.guest.upsert({
+    await prisma.guestSN8.upsert({
       where: { slug: guest.slug },
       update: {
         fullName: guest.fullName,
