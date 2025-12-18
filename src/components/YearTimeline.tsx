@@ -1,10 +1,9 @@
 "use client";
 
-import { AnimatePresence, motion } from "framer-motion";
+import { motion } from "framer-motion";
 import {
   Award,
   BookOpen,
-  ChevronDown,
   Flame,
   Lightbulb,
   Rocket,
@@ -105,82 +104,8 @@ const allTimelineImages = yearData.flatMap((year) =>
   }))
 );
 
-// Timeline Intro/Trigger Section
-function TimelineIntro({ onStart }: { onStart: () => void }) {
-  return (
-    <section className="min-h-[60vh] flex flex-col items-center justify-center px-6 py-20 bg-gradient-to-b from-white via-[#3949AB]/5 to-[#3949AB]/10 relative overflow-hidden">
-      {/* Decorative floating elements */}
-      <motion.div
-        className="absolute top-20 left-[10%] w-3 h-3 bg-[#3949AB]/20 rounded-full"
-        animate={{ y: [0, -20, 0], opacity: [0.3, 0.6, 0.3] }}
-        transition={{ duration: 4, repeat: Infinity }}
-      />
-      <motion.div
-        className="absolute top-40 right-[15%] w-4 h-4 bg-[#3949AB]/15 rounded-full"
-        animate={{ y: [0, 20, 0], opacity: [0.2, 0.5, 0.2] }}
-        transition={{ duration: 5, repeat: Infinity, delay: 1 }}
-      />
-      <motion.div
-        className="absolute bottom-32 left-[20%] w-2 h-2 bg-[#3949AB]/25 rounded-full"
-        animate={{ y: [0, -15, 0], opacity: [0.4, 0.7, 0.4] }}
-        transition={{ duration: 3.5, repeat: Infinity, delay: 0.5 }}
-      />
-
-      <motion.div
-        initial={{ opacity: 0, y: 30 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8 }}
-        className="text-center max-w-2xl"
-      >
-        {/* Year badges */}
-        <div className="flex justify-center gap-2 mb-8 flex-wrap">
-          {["2018", "2019", "2020", "2021", "2022", "2023", "2024", "2025"].map((year, i) => (
-            <motion.span
-              key={year}
-              initial={{ opacity: 0, scale: 0.8 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              transition={{ delay: i * 0.1 }}
-              className="px-3 py-1 bg-white/80 backdrop-blur-sm text-[#3949AB] text-sm font-medium rounded-full shadow-sm border border-[#3949AB]/10"
-            >
-              {year}
-            </motion.span>
-          ))}
-        </div>
-
-        <h2 className="text-3xl md:text-5xl text-gray-800 font-light mb-4" style={{ fontFamily: "serif" }}>
-          Hành trình 8 năm
-        </h2>
-        <p className="text-[#3949AB] text-lg mb-2">2018 — 2025</p>
-        <div className="w-16 h-0.5 bg-[#3949AB]/30 mx-auto mb-6" />
-        <p className="text-gray-600 leading-relaxed mb-10">
-          Cùng nhìn lại những khoảnh khắc đáng nhớ trong suốt 8 năm hình thành và phát triển của CLB Sinh viên yêu thích sách.
-        </p>
-
-        {/* Start button */}
-        <motion.button
-          onClick={onStart}
-          whileHover={{ scale: 1.05 }}
-          whileTap={{ scale: 0.98 }}
-          className="group relative inline-flex items-center gap-3 px-8 py-4 bg-[#3949AB] text-white rounded-full shadow-lg hover:shadow-xl transition-all"
-        >
-          <span className="text-lg font-medium">Khám phá ngay</span>
-          <motion.div
-            animate={{ y: [0, 5, 0] }}
-            transition={{ duration: 1.5, repeat: Infinity }}
-          >
-            <ChevronDown className="w-5 h-5" />
-          </motion.div>
-          {/* Glow effect */}
-          <div className="absolute inset-0 rounded-full bg-[#3949AB] blur-xl opacity-30 group-hover:opacity-50 transition-opacity" />
-        </motion.button>
-      </motion.div>
-    </section>
-  );
-}
-
 // Main Timeline Component
 export default function YearTimeline() {
-  const [isTimelineActive, setIsTimelineActive] = useState(false);
   const [lightboxState, setLightboxState] = useState<{
     isOpen: boolean;
     initialIndex: number;
@@ -188,10 +113,6 @@ export default function YearTimeline() {
     isOpen: false,
     initialIndex: 0,
   });
-
-  const handleStartTimeline = () => {
-    setIsTimelineActive(true);
-  };
 
   const handleOpenLightbox = (year: number, imageIndexInYear: number) => {
     // Find global index in allTimelineImages
@@ -215,60 +136,44 @@ export default function YearTimeline() {
   };
 
   return (
-    <>
-      <AnimatePresence mode="wait">
-        {!isTimelineActive ? (
-          <motion.div
-            key="intro"
-            initial={{ opacity: 1 }}
-            exit={{ opacity: 0, y: -50 }}
-            transition={{ duration: 0.5 }}
-          >
-            <TimelineIntro onStart={handleStartTimeline} />
-          </motion.div>
-        ) : (
-          <motion.div
-            key="timeline"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.5 }}
-          >
-            <Suspense fallback={<YearSkeleton variant="hero" />}>
-              <Year2018 data={yearData[0]} onOpenLightbox={handleOpenLightbox} />
-            </Suspense>
-            
-            <Suspense fallback={<YearSkeleton />}>
-              <Year2019 data={yearData[1]} onOpenLightbox={handleOpenLightbox} />
-            </Suspense>
-            
-            <Suspense fallback={<YearSkeleton />}>
-              <Year2020 data={yearData[2]} onOpenLightbox={handleOpenLightbox} />
-            </Suspense>
-            
-            <Suspense fallback={<YearSkeleton />}>
-              <Year2021 data={yearData[3]} onOpenLightbox={handleOpenLightbox} />
-            </Suspense>
-            
-            <Suspense fallback={<YearSkeleton variant="dark" />}>
-              <Year2022 data={yearData[4]} onOpenLightbox={handleOpenLightbox} />
-            </Suspense>
-            
-            <Suspense fallback={<YearSkeleton />}>
-              <Year2023 data={yearData[5]} onOpenLightbox={handleOpenLightbox} />
-            </Suspense>
-            
-            <Suspense fallback={<YearSkeleton variant="dark" />}>
-              <Year2024 data={yearData[6]} onOpenLightbox={handleOpenLightbox} />
-            </Suspense>
-            
-            <Suspense fallback={<YearSkeleton variant="hero" />}>
-              <Year2025 data={yearData[7]} onOpenLightbox={handleOpenLightbox} />
-            </Suspense>
-            
-            <CelebrationSection />
-          </motion.div>
-        )}
-      </AnimatePresence>
+    <motion.div
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ duration: 0.5 }}
+    >
+      <Suspense fallback={<YearSkeleton variant="hero" />}>
+        <Year2018 data={yearData[0]} onOpenLightbox={handleOpenLightbox} />
+      </Suspense>
+      
+      <Suspense fallback={<YearSkeleton />}>
+        <Year2019 data={yearData[1]} onOpenLightbox={handleOpenLightbox} />
+      </Suspense>
+      
+      <Suspense fallback={<YearSkeleton />}>
+        <Year2020 data={yearData[2]} onOpenLightbox={handleOpenLightbox} />
+      </Suspense>
+      
+      <Suspense fallback={<YearSkeleton />}>
+        <Year2021 data={yearData[3]} onOpenLightbox={handleOpenLightbox} />
+      </Suspense>
+      
+      <Suspense fallback={<YearSkeleton variant="dark" />}>
+        <Year2022 data={yearData[4]} onOpenLightbox={handleOpenLightbox} />
+      </Suspense>
+      
+      <Suspense fallback={<YearSkeleton />}>
+        <Year2023 data={yearData[5]} onOpenLightbox={handleOpenLightbox} />
+      </Suspense>
+      
+      <Suspense fallback={<YearSkeleton variant="dark" />}>
+        <Year2024 data={yearData[6]} onOpenLightbox={handleOpenLightbox} />
+      </Suspense>
+      
+      <Suspense fallback={<YearSkeleton variant="hero" />}>
+        <Year2025 data={yearData[7]} onOpenLightbox={handleOpenLightbox} />
+      </Suspense>
+      
+      <CelebrationSection />
 
       {/* Lightbox - seamless navigation through all years */}
       <ImageLightbox
@@ -277,6 +182,6 @@ export default function YearTimeline() {
         isOpen={lightboxState.isOpen}
         onClose={handleCloseLightbox}
       />
-    </>
+    </motion.div>
   );
 }

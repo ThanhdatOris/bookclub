@@ -4,7 +4,6 @@ import { eventConfig } from "@/lib/config";
 import { AnimatePresence, motion, useInView } from "framer-motion";
 import {
   ChevronDown,
-  Sparkles,
   Volume2,
   VolumeX
 } from "lucide-react";
@@ -162,6 +161,7 @@ export default function InvitationCard({
   const [isOpened, setIsOpened] = useState(false);
   const [showConfetti, setShowConfetti] = useState(false);
   const [playAudio, setPlayAudio] = useState(false);
+  const [isTimelineActive, setIsTimelineActive] = useState(false);
 
   const handleOpen = () => {
     setIsOpened(true);
@@ -184,51 +184,137 @@ export default function InvitationCard({
 
       <AnimatePresence mode="wait">
         {!isOpened ? (
-          // Envelope (closed state)
+          // Envelope (closed state) - Redesigned
           <motion.div
             key="envelope"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0, scale: 0.95 }}
             transition={{ duration: 0.5 }}
-            className="min-h-screen flex items-center justify-center p-6 bg-gradient-to-b from-[#3949AB]/5 via-white to-white"
+            className="min-h-screen flex items-center justify-center p-6 relative overflow-hidden"
           >
+            {/* Rich gradient background */}
+            <div className="absolute inset-0 bg-gradient-to-br from-[#3949AB]/10 via-white to-[#3949AB]/5" />
+            
+            {/* Decorative pattern overlay */}
             <div 
-              className="relative cursor-pointer group max-w-md w-full"
+              className="absolute inset-0 opacity-[0.03]"
+              style={{
+                backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%233949AB' stroke-width='1'%3E%3Ccircle cx='30' cy='30' r='20' stroke-opacity='.5'/%3E%3Ccircle cx='30' cy='30' r='10' stroke-opacity='.3'/%3E%3C/g%3E%3C/svg%3E")`,
+              }}
+            />
+            
+            {/* Floating decorative elements */}
+            <motion.div
+              animate={{ y: [-10, 10, -10], rotate: [0, 5, 0] }}
+              transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
+              className="absolute top-[15%] left-[10%] w-16 h-16 border border-[#3949AB]/10 rounded-full"
+            />
+            <motion.div
+              animate={{ y: [10, -10, 10], scale: [1, 1.1, 1] }}
+              transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
+              className="absolute top-[25%] right-[8%] w-24 h-24 bg-[#3949AB]/5 rounded-full blur-xl"
+            />
+            <motion.div
+              animate={{ x: [-10, 10, -10] }}
+              transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
+              className="absolute bottom-[20%] left-[15%] w-20 h-20 border border-[#3949AB]/10 rounded-full"
+            />
+            <motion.div
+              animate={{ y: [5, -15, 5], opacity: [0.3, 0.6, 0.3] }}
+              transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
+              className="absolute bottom-[30%] right-[12%] w-12 h-12 bg-[#3949AB]/10 rounded-full"
+            />
+            
+            {/* Small sparkle dots */}
+            <motion.div
+              animate={{ opacity: [0.2, 0.5, 0.2] }}
+              transition={{ duration: 3, repeat: Infinity }}
+              className="absolute top-[35%] left-[25%] w-2 h-2 bg-[#3949AB]/30 rounded-full"
+            />
+            <motion.div
+              animate={{ opacity: [0.3, 0.6, 0.3] }}
+              transition={{ duration: 4, repeat: Infinity, delay: 1 }}
+              className="absolute top-[45%] right-[20%] w-2 h-2 bg-[#3949AB]/30 rounded-full"
+            />
+            <motion.div
+              animate={{ opacity: [0.2, 0.4, 0.2] }}
+              transition={{ duration: 3.5, repeat: Infinity, delay: 0.5 }}
+              className="absolute bottom-[40%] left-[30%] w-1.5 h-1.5 bg-[#3949AB]/40 rounded-full"
+            />
+
+            <div 
+              className="relative cursor-pointer group max-w-md w-full z-10"
               onClick={handleOpen}
             >
-              <div className="bg-white border-2 border-[#3949AB]/20 shadow-2xl p-10 text-center relative overflow-hidden hover:border-[#3949AB]/40 transition-colors">
-                {/* Corner decorations */}
-                <div className="absolute top-4 left-4 w-5 h-5 border-l-2 border-t-2 border-[#3949AB]/30" />
-                <div className="absolute top-4 right-4 w-5 h-5 border-r-2 border-t-2 border-[#3949AB]/30" />
-                <div className="absolute bottom-4 left-4 w-5 h-5 border-l-2 border-b-2 border-[#3949AB]/30" />
-                <div className="absolute bottom-4 right-4 w-5 h-5 border-r-2 border-b-2 border-[#3949AB]/30" />
-
-                {/* Logos */}
-                <div className="flex justify-center gap-4 mb-6">
-                  <Image
-                    src="/logo-ctut.png"
-                    alt="CTUT Logo"
-                    width={60}
-                    height={60}
-                    className="rounded-full shadow-md"
-                  />
-                  <Image
-                    src="/logo-bookclub.png"
-                    alt="BookClub Logo"
-                    width={60}
-                    height={60}
-                    className="rounded-full shadow-md"
-                  />
+              {/* Main envelope card */}
+              <motion.div 
+                whileHover={{ y: -5, boxShadow: "0 25px 50px -12px rgba(57, 73, 171, 0.25)" }}
+                transition={{ type: "spring", stiffness: 300 }}
+                className="bg-white/90 backdrop-blur-sm border border-[#3949AB]/20 shadow-2xl p-10 md:p-12 text-center relative overflow-hidden"
+              >
+                {/* Corner decorations - enhanced */}
+                <div className="absolute top-4 left-4 w-8 h-8">
+                  <div className="absolute top-0 left-0 w-full h-0.5 bg-gradient-to-r from-[#3949AB]/40 to-transparent" />
+                  <div className="absolute top-0 left-0 w-0.5 h-full bg-gradient-to-b from-[#3949AB]/40 to-transparent" />
+                </div>
+                <div className="absolute top-4 right-4 w-8 h-8">
+                  <div className="absolute top-0 right-0 w-full h-0.5 bg-gradient-to-l from-[#3949AB]/40 to-transparent" />
+                  <div className="absolute top-0 right-0 w-0.5 h-full bg-gradient-to-b from-[#3949AB]/40 to-transparent" />
+                </div>
+                <div className="absolute bottom-4 left-4 w-8 h-8">
+                  <div className="absolute bottom-0 left-0 w-full h-0.5 bg-gradient-to-r from-[#3949AB]/40 to-transparent" />
+                  <div className="absolute bottom-0 left-0 w-0.5 h-full bg-gradient-to-t from-[#3949AB]/40 to-transparent" />
+                </div>
+                <div className="absolute bottom-4 right-4 w-8 h-8">
+                  <div className="absolute bottom-0 right-0 w-full h-0.5 bg-gradient-to-l from-[#3949AB]/40 to-transparent" />
+                  <div className="absolute bottom-0 right-0 w-0.5 h-full bg-gradient-to-t from-[#3949AB]/40 to-transparent" />
                 </div>
 
-                <p className="text-[#3949AB] text-xs tracking-[0.3em] uppercase mb-3 font-medium">
-                  Thiệp Mời
-                </p>
+                {/* Logos */}
+                <div className="flex justify-center gap-6 mb-8">
+                  <motion.div
+                    whileHover={{ scale: 1.05 }}
+                    className="relative"
+                  >
+                    <Image
+                      src="/logo-ctut.png"
+                      alt="CTUT Logo"
+                      width={70}
+                      height={70}
+                      className="rounded-full shadow-lg"
+                    />
+                  </motion.div>
+                  <motion.div
+                    whileHover={{ scale: 1.05 }}
+                    className="relative"
+                  >
+                    <Image
+                      src="/logo-bookclub.png"
+                      alt="BookClub Logo"
+                      width={70}
+                      height={70}
+                      className="rounded-full shadow-lg"
+                    />
+                  </motion.div>
+                </div>
 
-                <div className="w-16 h-0.5 bg-[#3949AB]/30 mx-auto mb-6" />
+                {/* Badge */}
+                <div className="inline-flex items-center gap-2 px-4 py-1.5 bg-[#3949AB]/5 rounded-full mb-4">
+                  <svg className="w-3 h-3 text-[#3949AB] fill-current" viewBox="0 0 24 24">
+                    <path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5L12 0Z" />
+                  </svg>
+                  <p className="text-[#3949AB] text-xs tracking-[0.2em] uppercase font-medium">
+                    Thiệp Mời
+                  </p>
+                  <svg className="w-3 h-3 text-[#3949AB] fill-current" viewBox="0 0 24 24">
+                    <path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5L12 0Z" />
+                  </svg>
+                </div>
 
-                <p className="text-gray-500 text-sm mb-2">Kính gửi</p>
+                <div className="w-20 h-0.5 bg-gradient-to-r from-transparent via-[#3949AB]/30 to-transparent mx-auto mb-6" />
+
+                <p className="text-gray-400 text-sm mb-3">Kính gửi</p>
                 {salutation && (
                   <p className="text-[#3949AB] text-sm font-medium uppercase tracking-wider mb-1">
                     {salutation}
@@ -238,20 +324,35 @@ export default function InvitationCard({
                   {guestName}
                 </h3>
                 {(guestPosition || studentId) && (
-                  <p className="text-gray-400 text-sm mb-6">
+                  <p className="text-gray-400 text-sm mb-8">
                     {guestPosition || `MSSV: ${studentId}`}
                   </p>
                 )}
 
+                {/* Open button with enhanced style */}
                 <motion.div
-                  animate={{ scale: [1, 1.05, 1] }}
-                  transition={{ repeat: Infinity, duration: 2 }}
-                  className="inline-flex items-center gap-2 px-6 py-3 bg-[#3949AB] text-white text-sm tracking-wider uppercase"
+                  animate={{ scale: [1, 1.03, 1] }}
+                  transition={{ repeat: Infinity, duration: 2.5, ease: "easeInOut" }}
+                  className="relative inline-block"
                 >
-                  <Sparkles className="w-4 h-4" />
-                  Nhấn để mở thiệp
+                  <div className="absolute inset-0 bg-[#3949AB] blur-xl opacity-30 rounded-full" />
+                  <div className="relative inline-flex items-center px-8 py-4 bg-gradient-to-r from-[#3949AB] to-[#5C6BC0] text-white text-sm tracking-wider uppercase rounded-full shadow-lg">
+                    Nhấn để mở thiệp
+                  </div>
                 </motion.div>
-              </div>
+                
+                {/* Seal stamp decoration */}
+                <div className="absolute -bottom-4 -right-4 w-24 h-24 opacity-10">
+                  <svg viewBox="0 0 100 100" className="w-full h-full text-[#3949AB] fill-current">
+                    <circle cx="50" cy="50" r="45" stroke="currentColor" strokeWidth="2" fill="none" />
+                    <circle cx="50" cy="50" r="35" stroke="currentColor" strokeWidth="1" fill="none" />
+                    <text x="50" y="55" textAnchor="middle" fontSize="12" fontWeight="bold">CLB</text>
+                  </svg>
+                </div>
+              </motion.div>
+              
+              {/* Shadow effect */}
+              <div className="absolute -bottom-4 left-4 right-4 h-8 bg-gradient-to-b from-black/5 to-transparent blur-xl" />
             </div>
           </motion.div>
         ) : (
@@ -548,9 +649,45 @@ export default function InvitationCard({
                     <h3 className="text-white font-light mb-4 whitespace-nowrap" style={{ fontFamily: "serif", fontSize: "clamp(1.5rem, 5vw, 3rem)" }}>
                       Kể từ ngày thành lập
                     </h3>
-                    <p className="text-white/70 text-lg max-w-md mx-auto">
+                    <p className="text-white/70 text-lg max-w-md mx-auto mb-8">
                       2018 - 2026
                     </p>
+                    
+                    {/* Explore Timeline Button with smooth transition */}
+                    <AnimatePresence mode="wait">
+                      {!isTimelineActive ? (
+                        <motion.button
+                          key="explore-btn"
+                          initial={{ opacity: 0, y: 10 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          exit={{ opacity: 0, y: -10, scale: 0.95 }}
+                          transition={{ duration: 0.3 }}
+                          onClick={() => setIsTimelineActive(true)}
+                          whileHover={{ scale: 1.05 }}
+                          whileTap={{ scale: 0.98 }}
+                          className="group relative inline-flex items-center gap-3 px-6 py-3 bg-white text-[#3949AB] rounded-full shadow-lg hover:shadow-xl transition-all font-medium"
+                        >
+                          <span>Khám phá hành trình</span>
+                          <motion.div
+                            animate={{ y: [0, 3, 0] }}
+                            transition={{ duration: 1.5, repeat: Infinity }}
+                          >
+                            <ChevronDown className="w-4 h-4" />
+                          </motion.div>
+                        </motion.button>
+                      ) : (
+                        <motion.p
+                          key="hint-text"
+                          initial={{ opacity: 0, y: 10 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          transition={{ duration: 0.4, delay: 0.1 }}
+                          className="text-white/50 text-sm"
+                        >
+                          Cuộn xuống để xem hành trình ↓
+                        </motion.p>
+                      )}
+                    </AnimatePresence>
+                    
                     <div className="w-24 h-1 bg-gradient-to-r from-transparent via-white/50 to-transparent mx-auto mt-6" />
                   </div>
                 </ScrollReveal>
@@ -558,7 +695,17 @@ export default function InvitationCard({
             </section>
 
             {/* Year Timeline - Each year with unique layout */}
-            <YearTimeline />
+            <AnimatePresence>
+              {isTimelineActive && (
+                <motion.div
+                  initial={{ opacity: 0, y: 30 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.6, ease: "easeOut" }}
+                >
+                  <YearTimeline />
+                </motion.div>
+              )}
+            </AnimatePresence>
 
             {/* RSVP Section */}
             <section className="py-20 px-6 bg-gray-50">
