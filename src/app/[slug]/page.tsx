@@ -52,6 +52,7 @@ export default async function GuestPage({ params }: PageProps) {
 
   return (
     <InvitationCard
+      salutation={guest.salutation}
       guestName={guest.fullName}
       guestPosition={guest.position}
       studentId={guest.studentId}

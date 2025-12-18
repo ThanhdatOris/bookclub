@@ -2,17 +2,19 @@
 
 import { motion, useInView } from "framer-motion";
 import {
-  Award,
-  BookOpen,
-  Flame,
-  Lightbulb,
-  PartyPopper,
-  Rocket,
-  Sparkles,
-  Target,
-  Trophy
+    Award,
+    BookOpen,
+    Flame,
+    Lightbulb,
+    PartyPopper,
+    Rocket,
+    Sparkles,
+    Target,
+    Trophy
 } from "lucide-react";
-import { useRef } from "react";
+import { useRef, useState } from "react";
+import ImageLightbox from "./ImageLightbox";
+import TimelineImage from "./TimelineImage";
 
 // 8 years of CLB history data (2018-2025)
 const yearData = [
@@ -99,20 +101,8 @@ function ScrollReveal({ children, delay = 0 }: { children: React.ReactNode; dela
   );
 }
 
-// Image placeholder component
-function ImagePlaceholder({ alt }: { alt: string }) {
-  return (
-    <div className="w-full h-full bg-gradient-to-br from-[#3949AB]/10 to-[#3949AB]/5 flex items-center justify-center">
-      <div className="text-center p-4">
-        <BookOpen className="w-8 h-8 text-[#3949AB]/30 mx-auto mb-2" />
-        <p className="text-xs text-[#3949AB]/40">{alt}</p>
-      </div>
-    </div>
-  );
-}
-
 // ===== YEAR 2018: Hero Style - Founding Year =====
-function Year2018({ data }: { data: typeof yearData[0] }) {
+function Year2018({ data, onOpenLightbox }: { data: typeof yearData[0]; onOpenLightbox: (year: number, index: number) => void }) {
   return (
     <section className="min-h-screen flex flex-col items-center justify-center px-6 py-20 bg-gradient-to-b from-[#3949AB]/5 to-white relative">
       <ScrollReveal>
@@ -133,9 +123,16 @@ function Year2018({ data }: { data: typeof yearData[0] }) {
       <ScrollReveal delay={0.3}>
         <div className="flex gap-4 mt-12">
           {data.images.map((img, i) => (
-            <div key={i} className="w-40 h-40 md:w-56 md:h-56 overflow-hidden shadow-lg">
-              <ImagePlaceholder alt={`${data.year} - ${i + 1}`} />
-            </div>
+            <TimelineImage
+              key={i}
+              src={img}
+              alt={`${data.year} - ${i + 1}`}
+              year={data.year}
+              images={data.images}
+              index={i}
+              onOpenLightbox={(idx) => onOpenLightbox(data.year, idx)}
+              className="w-40 h-40 md:w-56 md:h-56 shadow-lg"
+            />
           ))}
         </div>
       </ScrollReveal>
@@ -144,7 +141,7 @@ function Year2018({ data }: { data: typeof yearData[0] }) {
 }
 
 // ===== YEAR 2019: Left-Right Alternating =====
-function Year2019({ data }: { data: typeof yearData[0] }) {
+function Year2019({ data, onOpenLightbox }: { data: typeof yearData[0]; onOpenLightbox: (year: number, index: number) => void }) {
   const Icon = data.icon;
   return (
     <section className="py-24 px-6 bg-white">
@@ -154,13 +151,30 @@ function Year2019({ data }: { data: typeof yearData[0] }) {
             <div className="order-2 md:order-1">
               <div className="grid grid-cols-2 gap-3">
                 {data.images.slice(0, 2).map((img, i) => (
-                  <div key={i} className="aspect-square overflow-hidden shadow-md">
-                    <ImagePlaceholder alt={`${data.year} - ${i + 1}`} />
-                  </div>
+                  <TimelineImage
+                    key={i}
+                    src={img}
+                    alt={`${data.year} - ${i + 1}`}
+                    year={data.year}
+                    images={data.images}
+                    index={i}
+                    onOpenLightbox={(idx) => onOpenLightbox(data.year, idx)}
+                    className="shadow-md"
+                    aspectRatio="square"
+                  />
                 ))}
                 {data.images[2] && (
-                  <div className="col-span-2 aspect-video overflow-hidden shadow-md">
-                    <ImagePlaceholder alt={`${data.year} - 3`} />
+                  <div className="col-span-2">
+                    <TimelineImage
+                      src={data.images[2]}
+                      alt={`${data.year} - 3`}
+                      year={data.year}
+                      images={data.images}
+                      index={2}
+                      onOpenLightbox={(idx) => onOpenLightbox(data.year, idx)}
+                      className="shadow-md"
+                      aspectRatio="video"
+                    />
                   </div>
                 )}
               </div>
@@ -184,7 +198,7 @@ function Year2019({ data }: { data: typeof yearData[0] }) {
 }
 
 // ===== YEAR 2020: Minimal Single Focus (COVID year) =====
-function Year2020({ data }: { data: typeof yearData[0] }) {
+function Year2020({ data, onOpenLightbox }: { data: typeof yearData[0]; onOpenLightbox: (year: number, index: number) => void }) {
   const Icon = data.icon;
   return (
     <section className="py-32 px-6 bg-gray-50">
@@ -192,9 +206,16 @@ function Year2020({ data }: { data: typeof yearData[0] }) {
         <ScrollReveal>
           <div className="flex flex-col md:flex-row gap-12 items-center">
             <div className="flex-shrink-0">
-              <div className="w-48 h-48 md:w-64 md:h-64 overflow-hidden shadow-lg rounded-full">
-                <ImagePlaceholder alt={`${data.year}`} />
-              </div>
+              <TimelineImage
+                src={data.images[0]}
+                alt={`${data.year}`}
+                year={data.year}
+                images={data.images}
+                index={0}
+                onOpenLightbox={(idx) => onOpenLightbox(data.year, idx)}
+                className="w-48 h-48 md:w-64 md:h-64 shadow-lg"
+                rounded
+              />
             </div>
             
             <div className="text-center md:text-left">
@@ -217,16 +238,13 @@ function Year2020({ data }: { data: typeof yearData[0] }) {
 }
 
 // ===== YEAR 2021: Timeline Style =====
-function Year2021({ data }: { data: typeof yearData[0] }) {
+function Year2021({ data, onOpenLightbox }: { data: typeof yearData[0]; onOpenLightbox: (year: number, index: number) => void }) {
   const Icon = data.icon;
   return (
     <section className="py-24 px-6 bg-white">
       <div className="max-w-4xl mx-auto">
         <ScrollReveal>
           <div className="relative">
-            {/* Timeline line */}
-            {/* <div className="absolute left-6 md:left-1/2 top-0 bottom-0 w-0.5 bg-[#3949AB]/20" /> */}
-            
             <div className="flex flex-col md:flex-row items-center gap-8">
               {/* Year badge */}
               <div className="relative z-10 flex-shrink-0">
@@ -246,9 +264,16 @@ function Year2021({ data }: { data: typeof yearData[0] }) {
                 
                 <div className="flex gap-3">
                   {data.images.map((img, i) => (
-                    <div key={i} className="w-24 h-24 overflow-hidden shadow-md">
-                      <ImagePlaceholder alt={`${data.year} - ${i + 1}`} />
-                    </div>
+                    <TimelineImage
+                      key={i}
+                      src={img}
+                      alt={`${data.year} - ${i + 1}`}
+                      year={data.year}
+                      images={data.images}
+                      index={i}
+                      onOpenLightbox={(idx) => onOpenLightbox(data.year, idx)}
+                      className="w-24 h-24 shadow-md"
+                    />
                   ))}
                 </div>
               </div>
@@ -261,7 +286,7 @@ function Year2021({ data }: { data: typeof yearData[0] }) {
 }
 
 // ===== YEAR 2022: Full-width Feature =====
-function Year2022({ data }: { data: typeof yearData[0] }) {
+function Year2022({ data, onOpenLightbox }: { data: typeof yearData[0]; onOpenLightbox: (year: number, index: number) => void }) {
   const Icon = data.icon;
   return (
     <section className="py-24 bg-[#3949AB] text-white relative overflow-hidden">
@@ -285,9 +310,17 @@ function Year2022({ data }: { data: typeof yearData[0] }) {
         <ScrollReveal delay={0.2}>
           <div className="flex gap-4 justify-center mb-12">
             {data.images.map((img, i) => (
-              <div key={i} className="w-48 h-64 overflow-hidden shadow-2xl">
-                <ImagePlaceholder alt={`${data.year} - ${i + 1}`} />
-              </div>
+              <TimelineImage
+                key={i}
+                src={img}
+                alt={`${data.year} - ${i + 1}`}
+                year={data.year}
+                images={data.images}
+                index={i}
+                onOpenLightbox={(idx) => onOpenLightbox(data.year, idx)}
+                className="w-48 h-64 shadow-2xl"
+                aspectRatio="portrait"
+              />
             ))}
           </div>
         </ScrollReveal>
@@ -303,7 +336,7 @@ function Year2022({ data }: { data: typeof yearData[0] }) {
 }
 
 // ===== YEAR 2023: Card Grid =====
-function Year2023({ data }: { data: typeof yearData[0] }) {
+function Year2023({ data, onOpenLightbox }: { data: typeof yearData[0]; onOpenLightbox: (year: number, index: number) => void }) {
   const Icon = data.icon;
   return (
     <section className="py-24 px-6 bg-gradient-to-b from-white to-gray-50">
@@ -329,9 +362,15 @@ function Year2023({ data }: { data: typeof yearData[0] }) {
           {data.images.map((img, i) => (
             <ScrollReveal key={i} delay={0.3 + i * 0.1}>
               <div className="bg-white shadow-lg overflow-hidden group">
-                <div className="aspect-[4/3] overflow-hidden">
-                  <ImagePlaceholder alt={`${data.year} - ${i + 1}`} />
-                </div>
+                <TimelineImage
+                  src={img}
+                  alt={`${data.year} - ${i + 1}`}
+                  year={data.year}
+                  images={data.images}
+                  index={i}
+                  onOpenLightbox={(idx) => onOpenLightbox(data.year, idx)}
+                  aspectRatio="video"
+                />
                 <div className="p-4 text-center">
                   <p className="text-gray-400 text-xs">Khoảnh khắc {i + 1}</p>
                 </div>
@@ -345,16 +384,22 @@ function Year2023({ data }: { data: typeof yearData[0] }) {
 }
 
 // ===== YEAR 2024: Magazine Style =====
-function Year2024({ data }: { data: typeof yearData[0] }) {
+function Year2024({ data, onOpenLightbox }: { data: typeof yearData[0]; onOpenLightbox: (year: number, index: number) => void }) {
   const Icon = data.icon;
   return (
     <section className="py-24 px-6 bg-[#1a1a2e] text-white">
       <div className="max-w-5xl mx-auto">
         <ScrollReveal>
           <div className="grid md:grid-cols-2 gap-8">
-            <div className="aspect-[3/4] overflow-hidden">
-              <ImagePlaceholder alt={`${data.year} - Featured`} />
-            </div>
+            <TimelineImage
+              src={data.images[0]}
+              alt={`${data.year} - Featured`}
+              year={data.year}
+              images={data.images}
+              index={0}
+              onOpenLightbox={(idx) => onOpenLightbox(data.year, idx)}
+              aspectRatio="portrait"
+            />
             
             <div className="flex flex-col justify-center">
               <Icon className="w-10 h-10 text-white/60 mb-4" />
@@ -368,9 +413,16 @@ function Year2024({ data }: { data: typeof yearData[0] }) {
               
               <div className="flex gap-4">
                 {data.images.slice(1).map((img, i) => (
-                  <div key={i} className="w-20 h-20 overflow-hidden">
-                    <ImagePlaceholder alt={`${data.year} - ${i + 2}`} />
-                  </div>
+                  <TimelineImage
+                    key={i}
+                    src={img}
+                    alt={`${data.year} - ${i + 2}`}
+                    year={data.year}
+                    images={data.images}
+                    index={i + 1}
+                    onOpenLightbox={(idx) => onOpenLightbox(data.year, idx)}
+                    className="w-20 h-20"
+                  />
                 ))}
               </div>
             </div>
@@ -382,7 +434,7 @@ function Year2024({ data }: { data: typeof yearData[0] }) {
 }
 
 // ===== YEAR 2025: Grand Finale - Current Year =====
-function Year2025({ data }: { data: typeof yearData[0] }) {
+function Year2025({ data, onOpenLightbox }: { data: typeof yearData[0]; onOpenLightbox: (year: number, index: number) => void }) {
   const Icon = data.icon;
   return (
     <section className="py-32 px-6 bg-gradient-to-b from-[#3949AB]/10 to-white relative overflow-hidden">
@@ -414,9 +466,16 @@ function Year2025({ data }: { data: typeof yearData[0] }) {
         <ScrollReveal delay={0.4}>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
             {data.images.map((img, i) => (
-              <div key={i} className="aspect-square overflow-hidden shadow-xl hover:shadow-2xl transition-shadow">
-                <ImagePlaceholder alt={`${data.year} - ${i + 1}`} />
-              </div>
+              <TimelineImage
+                key={i}
+                src={img}
+                alt={`${data.year} - ${i + 1}`}
+                year={data.year}
+                images={data.images}
+                index={i}
+                onOpenLightbox={(idx) => onOpenLightbox(data.year, idx)}
+                className="shadow-xl hover:shadow-2xl transition-shadow"
+              />
             ))}
           </div>
         </ScrollReveal>
@@ -448,19 +507,66 @@ function CelebrationSection() {
   );
 }
 
+// Build flat array of all images with year info
+const allTimelineImages = yearData.flatMap((year) =>
+  year.images.map((src, index) => ({
+    src,
+    year: year.year,
+    index,
+  }))
+);
+
 // Main Timeline Component
 export default function YearTimeline() {
+  const [lightboxState, setLightboxState] = useState<{
+    isOpen: boolean;
+    initialIndex: number;
+  }>({
+    isOpen: false,
+    initialIndex: 0,
+  });
+
+  const handleOpenLightbox = (year: number, imageIndexInYear: number) => {
+    // Find global index in allTimelineImages
+    let globalIndex = 0;
+    for (const yearInfo of yearData) {
+      if (yearInfo.year === year) {
+        globalIndex += imageIndexInYear;
+        break;
+      }
+      globalIndex += yearInfo.images.length;
+    }
+    
+    setLightboxState({
+      isOpen: true,
+      initialIndex: globalIndex,
+    });
+  };
+
+  const handleCloseLightbox = () => {
+    setLightboxState((prev) => ({ ...prev, isOpen: false }));
+  };
+
   return (
     <>
-      <Year2018 data={yearData[0]} />
-      <Year2019 data={yearData[1]} />
-      <Year2020 data={yearData[2]} />
-      <Year2021 data={yearData[3]} />
-      <Year2022 data={yearData[4]} />
-      <Year2023 data={yearData[5]} />
-      <Year2024 data={yearData[6]} />
-      <Year2025 data={yearData[7]} />
+      <Year2018 data={yearData[0]} onOpenLightbox={handleOpenLightbox} />
+      <Year2019 data={yearData[1]} onOpenLightbox={handleOpenLightbox} />
+      <Year2020 data={yearData[2]} onOpenLightbox={handleOpenLightbox} />
+      <Year2021 data={yearData[3]} onOpenLightbox={handleOpenLightbox} />
+      <Year2022 data={yearData[4]} onOpenLightbox={handleOpenLightbox} />
+      <Year2023 data={yearData[5]} onOpenLightbox={handleOpenLightbox} />
+      <Year2024 data={yearData[6]} onOpenLightbox={handleOpenLightbox} />
+      <Year2025 data={yearData[7]} onOpenLightbox={handleOpenLightbox} />
       <CelebrationSection />
+
+      {/* Lightbox - now with all images for seamless navigation */}
+      <ImageLightbox
+        allImages={allTimelineImages}
+        initialIndex={lightboxState.initialIndex}
+        isOpen={lightboxState.isOpen}
+        onClose={handleCloseLightbox}
+      />
     </>
   );
 }
+

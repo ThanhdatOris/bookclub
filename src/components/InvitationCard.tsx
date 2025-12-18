@@ -3,10 +3,7 @@
 import { eventConfig } from "@/lib/config";
 import { AnimatePresence, motion, useInView } from "framer-motion";
 import {
-  Calendar,
   ChevronDown,
-  Mail,
-  MapPin,
   Sparkles,
   Volume2,
   VolumeX
@@ -14,11 +11,14 @@ import {
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import ConfettiEffect from "./ConfettiEffect";
+import EventCalendar from "./EventCalendar";
 import Footer from "./Footer";
 import RSVPForm from "./RSVPForm";
+import VenueLocation from "./VenueLocation";
 import YearTimeline from "./YearTimeline";
 
 interface InvitationCardProps {
+  salutation?: string | null; // Xưng hô (VD: Đồng chí, Thầy ThS, Bạn...)
   guestName: string;
   guestPosition?: string | null;
   studentId?: string | null; // Fallback display when position is null
@@ -70,55 +70,76 @@ function fadeAudio(audio: HTMLAudioElement, targetVolume: number, duration: numb
 function AudioControl({ shouldPlay }: { shouldPlay: boolean }) {
   const [isMuted, setIsMuted] = useState(true);
   const [isPlaying, setIsPlaying] = useState(false);
+  const [isFading, setIsFading] = useState(false);
   const audioRef = useRef<HTMLAudioElement | null>(null);
+  const hasAutoPlayedRef = useRef(false); // Track if auto-play has already happened
   const maxVolume = 0.4;
 
   useEffect(() => {
     // Create audio element
-    audioRef.current = new Audio("/audio/background-music.mp3");
-    audioRef.current.loop = true;
-    audioRef.current.volume = 0;
+    const audio = new Audio("/audio/background-music.mp3");
+    audio.loop = true;
+    audio.volume = 0;
+    audioRef.current = audio;
     
     return () => {
       if (audioRef.current) {
         audioRef.current.pause();
+        audioRef.current = null;
       }
     };
   }, []);
 
-  // Auto-play with fade in when shouldPlay becomes true
+  // Auto-play with fade in when shouldPlay becomes true (only once)
   useEffect(() => {
-    if (shouldPlay && audioRef.current && !isPlaying) {
-      audioRef.current.play().then(() => {
-        fadeAudio(audioRef.current!, maxVolume, 2000);
-        setIsPlaying(true);
-        setIsMuted(false);
-      }).catch(() => {});
+    if (shouldPlay && audioRef.current && !hasAutoPlayedRef.current) {
+      hasAutoPlayedRef.current = true; // Mark as auto-played, won't trigger again
+      const audio = audioRef.current;
+      audio.play().then(() => {
+        setIsFading(true);
+        fadeAudio(audio, maxVolume, 2000).then(() => {
+          setIsPlaying(true);
+          setIsMuted(false);
+          setIsFading(false);
+        });
+      }).catch(() => {
+        hasAutoPlayedRef.current = false; // Reset if play failed
+      });
     }
-  }, [shouldPlay, isPlaying]);
+  }, [shouldPlay]);
 
   const toggleAudio = async () => {
-    if (!audioRef.current) return;
+    if (!audioRef.current || isFading) return;
 
-    if (isMuted) {
-      // Fade in
-      audioRef.current.play().catch(() => {});
-      await fadeAudio(audioRef.current, maxVolume, 800);
-      setIsMuted(false);
-      setIsPlaying(true);
+    const audio = audioRef.current;
+    setIsFading(true);
+
+    if (isMuted || !isPlaying) {
+      // Turn ON: Fade in
+      try {
+        await audio.play();
+        await fadeAudio(audio, maxVolume, 800);
+        setIsMuted(false);
+        setIsPlaying(true);
+      } catch {
+        // Play failed (user interaction required)
+      }
     } else {
-      // Fade out (pause)
-      await fadeAudio(audioRef.current, 0, 800);
-      audioRef.current.pause();
+      // Turn OFF: Fade out then pause
+      await fadeAudio(audio, 0, 800);
+      audio.pause();
       setIsMuted(true);
       setIsPlaying(false);
     }
+    
+    setIsFading(false);
   };
 
   return (
     <button
       onClick={toggleAudio}
-      className="fixed bottom-6 right-6 z-50 w-12 h-12 bg-white shadow-lg flex items-center justify-center hover:bg-gray-50 transition-colors border border-gray-100 rounded-full"
+      disabled={isFading}
+      className={`fixed bottom-6 right-6 z-50 w-12 h-12 bg-white shadow-lg flex items-center justify-center hover:bg-gray-50 transition-all border border-gray-100 rounded-full ${isFading ? 'opacity-50' : ''}`}
       aria-label={isMuted ? "Bật nhạc" : "Tắt nhạc"}
     >
       {isMuted ? (
@@ -131,6 +152,7 @@ function AudioControl({ shouldPlay }: { shouldPlay: boolean }) {
 }
 
 export default function InvitationCard({
+  salutation,
   guestName,
   guestPosition,
   studentId,
@@ -207,6 +229,11 @@ export default function InvitationCard({
                 <div className="w-16 h-0.5 bg-[#3949AB]/30 mx-auto mb-6" />
 
                 <p className="text-gray-500 text-sm mb-2">Kính gửi</p>
+                {salutation && (
+                  <p className="text-[#3949AB] text-sm font-medium uppercase tracking-wider mb-1">
+                    {salutation}
+                  </p>
+                )}
                 <h3 className="text-2xl md:text-3xl text-gray-800 font-light mb-2" style={{ fontFamily: "serif" }}>
                   {guestName}
                 </h3>
@@ -399,6 +426,11 @@ export default function InvitationCard({
                   Trân trọng kính mời
                 </p>
 
+                {salutation && (
+                  <p className="text-[#8C9EFF] text-sm font-medium uppercase tracking-wider mb-1">
+                    {salutation}
+                  </p>
+                )}
                 <h2 className="text-3xl md:text-4xl text-white font-light mb-2" style={{ fontFamily: "serif" }}>
                   {guestName}
                 </h2>
@@ -427,10 +459,10 @@ export default function InvitationCard({
             </section>
 
             {/* Event Details Section */}
-            <section className="py-20 px-6 bg-white">
-              <div className="max-w-2xl mx-auto">
+            <section className="py-12 md:py-20 px-4 md:px-6 bg-white">
+              <div className="max-w-3xl mx-auto">
                 <ScrollReveal>
-                  <div className="text-center mb-12">
+                  <div className="text-center mb-8 md:mb-12">
                     <p className="text-[#3949AB] text-xs tracking-[0.3em] uppercase mb-4 font-medium">
                       Chi tiết sự kiện
                     </p>
@@ -438,34 +470,18 @@ export default function InvitationCard({
                   </div>
                 </ScrollReveal>
 
-                <div className="space-y-8">
+                <div className="flex flex-col lg:flex-row items-center lg:items-start justify-center gap-6 md:gap-10">
+                  {/* Calendar component */}
                   <ScrollReveal delay={0.1}>
-                    <div className="flex items-start gap-6 p-6 bg-gray-50 border-l-4 border-[#3949AB]">
-                      <Calendar className="w-6 h-6 text-[#3949AB] flex-shrink-0 mt-1" />
-                      <div>
-                        <p className="text-gray-400 text-xs uppercase tracking-wider mb-1">Thời gian</p>
-                        <p className="text-gray-800 text-lg">{eventConfig.time} — {eventConfig.date}</p>
-                      </div>
+                    <div className="flex-shrink-0">
+                      <EventCalendar />
                     </div>
                   </ScrollReveal>
 
+                  {/* Venue Location component */}
                   <ScrollReveal delay={0.2}>
-                    <div className="flex items-start gap-6 p-6 bg-gray-50 border-l-4 border-[#3949AB]">
-                      <MapPin className="w-6 h-6 text-[#3949AB] flex-shrink-0 mt-1" />
-                      <div>
-                        <p className="text-gray-400 text-xs uppercase tracking-wider mb-1">Địa điểm</p>
-                        <p className="text-gray-800 text-lg">{eventConfig.location}</p>
-                      </div>
-                    </div>
-                  </ScrollReveal>
-
-                  <ScrollReveal delay={0.3}>
-                    <div className="flex items-start gap-6 p-6 bg-gray-50 border-l-4 border-[#3949AB]">
-                      <Mail className="w-6 h-6 text-[#3949AB] flex-shrink-0 mt-1" />
-                      <div>
-                        <p className="text-gray-400 text-xs uppercase tracking-wider mb-1">Liên hệ</p>
-                        <p className="text-gray-800 text-lg">{eventConfig.contactEmail}</p>
-                      </div>
+                    <div className="w-full lg:w-auto lg:flex-1">
+                      <VenueLocation />
                     </div>
                   </ScrollReveal>
                 </div>
