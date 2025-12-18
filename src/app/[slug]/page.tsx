@@ -20,13 +20,31 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     };
   }
 
+  const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || "https://bookclub.io.vn";
+  
   return {
     title: `Thiệp mời - ${guest.fullName} | ${eventConfig.fullTitle}`,
     description: `Thiệp mời ${eventConfig.title} dành cho ${guest.fullName}`,
     openGraph: {
       title: `${eventConfig.title} - ${eventConfig.fullTitle}`,
-      description: `Kính mời ${guest.fullName} đến dự ${eventConfig.title}`,
+      description: `Thiệp mời ${eventConfig.title} dành cho ${guest.fullName}`,
       type: "website",
+      url: `${baseUrl}/${slug}`,
+      siteName: eventConfig.fullTitle,
+      images: [
+        {
+          url: `${baseUrl}/og-image.png`,
+          width: 1200,
+          height: 630,
+          alt: eventConfig.fullTitle,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${eventConfig.title} - ${eventConfig.fullTitle}`,
+      description: `Thiệp mời ${eventConfig.title} dành cho ${guest.fullName}`,
+      images: [`${baseUrl}/og-image.png`],
     },
   };
 }
