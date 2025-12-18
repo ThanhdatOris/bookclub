@@ -26,7 +26,7 @@ export default function RSVPForm({ slug, isConfirmed }: RSVPFormProps) {
     audio.play().catch(() => {});
 
     try {
-      const response = await fetch("/api/rsvp", {
+      const response = await fetch("/api/sinhnhat8/rsvp", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

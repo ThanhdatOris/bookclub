@@ -29,7 +29,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       title: `${eventConfig.title} - ${eventConfig.fullTitle}`,
       description: `Thiệp mời ${eventConfig.title} dành cho ${guest.fullName}`,
       type: "website",
-      url: `${baseUrl}/${slug}`,
+      url: `${baseUrl}/sinhnhat8/${slug}`,
       siteName: eventConfig.fullTitle,
       images: [
         {
