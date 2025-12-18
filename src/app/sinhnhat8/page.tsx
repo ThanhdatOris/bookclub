@@ -50,52 +50,71 @@ export default function HomePage() {
   return (
     <div className="min-h-screen bg-white text-gray-900">
       {/* Hero Section */}
-      <section className="min-h-screen flex flex-col items-center justify-center px-6 py-12 relative overflow-hidden">
-        {/* Gradient background */}
-        <div className="absolute inset-0 bg-gradient-to-b from-[#3949AB]/8 via-[#5C6BC0]/3 to-white" />
+      <section className="min-h-screen flex flex-col items-center justify-center px-6 py-12 relative overflow-hidden bg-[#3a3370]">
+        {/* Rich background - dark gradient */}
+        <div className="absolute inset-0 bg-gradient-to-b from-[#4a5099] via-[#3a3370] to-[#2d2557]" />
         
-        {/* Decorative pattern */}
+        {/* Decorative pattern overlay */}
         <div 
-          className="absolute inset-0 opacity-[0.02]"
+          className="absolute inset-0 opacity-10"
           style={{
-            backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%233949AB' stroke-width='1'%3E%3Cpath d='M30 0v60M0 30h60M0 0l60 60M60 0L0 60' stroke-opacity='.5'/%3E%3C/g%3E%3C/svg%3E")`,
+            backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23fff' stroke-width='1'%3E%3Ccircle cx='30' cy='30' r='20' stroke-opacity='.2'/%3E%3Ccircle cx='30' cy='30' r='10' stroke-opacity='.15'/%3E%3C/g%3E%3C/svg%3E")`,
           }}
         />
         
-        {/* Floating decorative circles */}
+        {/* Floating decorative elements */}
         <motion.div
-          animate={{ y: [-15, 15, -15], x: [-5, 5, -5] }}
-          transition={{ duration: 20, repeat: Infinity, ease: "easeInOut" }}
-          className="absolute top-20 left-[5%] w-24 h-24 border border-[#3949AB]/10 rounded-full"
-        />
-        <motion.div
-          animate={{ y: [10, -10, 10], rotate: [0, 180, 360] }}
-          transition={{ duration: 25, repeat: Infinity, ease: "linear" }}
-          className="absolute top-32 right-[8%] w-16 h-16 border border-[#3949AB]/15 rounded-full"
-        />
-        <motion.div
-          animate={{ y: [-8, 8, -8] }}
+          animate={{ y: [-25, 25, -25], x: [-8, 8, -8] }}
           transition={{ duration: 18, repeat: Infinity, ease: "easeInOut" }}
-          className="absolute bottom-32 left-[10%] w-12 h-12 bg-[#3949AB]/5 rounded-full blur-sm"
+          className="absolute top-16 left-[8%] w-40 h-40 border-2 border-white/10 rounded-full"
         />
         <motion.div
-          animate={{ y: [12, -12, 12] }}
-          transition={{ duration: 22, repeat: Infinity, ease: "easeInOut" }}
-          className="absolute bottom-40 right-[12%] w-20 h-20 bg-[#5C6BC0]/5 rounded-full blur-sm"
+          animate={{ y: [20, -20, 20], rotate: [0, 360] }}
+          transition={{ duration: 30, repeat: Infinity, ease: "linear" }}
+          className="absolute top-32 right-[10%] w-28 h-28 border border-white/15 rounded-full"
         />
         <motion.div
-          animate={{ scale: [1, 1.1, 1], opacity: [0.1, 0.2, 0.1] }}
-          transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
-          className="absolute top-1/2 left-[3%] w-8 h-8 bg-[#3949AB]/10 rounded-full"
+          animate={{ y: [-15, 15, -15], scale: [1, 1.1, 1] }}
+          transition={{ duration: 12, repeat: Infinity, ease: "easeInOut" }}
+          className="absolute bottom-32 left-[15%] w-24 h-24 bg-[#3949AB]/20 rounded-full blur-md"
         />
         <motion.div
-          animate={{ scale: [1, 1.15, 1], opacity: [0.1, 0.15, 0.1] }}
-          transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
-          className="absolute top-1/3 right-[5%] w-6 h-6 bg-[#3949AB]/10 rounded-full"
+          animate={{ y: [15, -15, 15] }}
+          transition={{ duration: 15, repeat: Infinity, ease: "easeInOut" }}
+          className="absolute bottom-48 right-[8%] w-32 h-32 bg-[#5C6BC0]/15 rounded-full blur-md"
         />
 
+         {/* Animated 4-pointed stars */}
+        <motion.div
+          animate={{ rotate: [0, 360], scale: [1, 1.2, 1] }}
+          transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
+          className="absolute top-24 left-[25%]"
+        >
+          <svg className="w-6 h-6 text-white/20 fill-current" viewBox="0 0 24 24">
+            <path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5L12 0Z" />
+          </svg>
+        </motion.div>
+        <motion.div
+          animate={{ rotate: [360, 0], scale: [1, 1.3, 1] }}
+          transition={{ duration: 25, repeat: Infinity, ease: "linear" }}
+          className="absolute bottom-36 right-[22%]"
+        >
+          <svg className="w-8 h-8 text-white/15 fill-current" viewBox="0 0 24 24">
+            <path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5L12 0Z" />
+          </svg>
+        </motion.div>
+        <motion.div
+          animate={{ rotate: [0, -360] }}
+          transition={{ duration: 30, repeat: Infinity, ease: "linear" }}
+          className="absolute top-1/2 left-[5%]"
+        >
+          <svg className="w-4 h-4 text-white/25 fill-current" viewBox="0 0 24 24">
+            <path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5L12 0Z" />
+          </svg>
+        </motion.div>
+        
         {/* Radial glow */}
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-gradient-radial from-[#3949AB]/5 via-transparent to-transparent rounded-full blur-3xl" />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] bg-gradient-radial from-[#3949AB]/20 via-transparent to-transparent rounded-full blur-3xl" />
         
         <motion.div
           initial={{ opacity: 0, y: 30 }}
@@ -108,7 +127,7 @@ export default function HomePage() {
             initial={{ scaleX: 0 }}
             animate={{ scaleX: 1 }}
             transition={{ delay: 0.9, duration: 0.8 }}
-            className="w-32 h-px bg-gradient-to-r from-transparent via-[#3949AB]/50 to-transparent mx-auto mb-8"
+            className="w-32 h-px bg-gradient-to-r from-transparent via-white/30 to-transparent mx-auto mb-8"
           />
 
           {/* Logos */}
@@ -119,7 +138,7 @@ export default function HomePage() {
             className="flex justify-center items-center gap-6 mb-10"
           >
             <div className="relative">
-              <div className="absolute -inset-2 bg-[#3949AB]/10 rounded-full blur-lg" />
+              <div className="absolute -inset-2 bg-white/10 rounded-full blur-lg" />
               <Image
                 src="/logo-ctut.png"
                 alt="CTUT Logo"
@@ -129,7 +148,7 @@ export default function HomePage() {
               />
             </div>
             <div className="relative">
-              <div className="absolute -inset-2 bg-[#3949AB]/10 rounded-full blur-lg" />
+              <div className="absolute -inset-2 bg-white/10 rounded-full blur-lg" />
               <Image
                 src="/logo-bookclub.png"
                 alt="BookClub Logo"
@@ -141,30 +160,37 @@ export default function HomePage() {
           </motion.div>
 
           {/* Title */}
-          <motion.p
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.5 }}
-            className="text-[#3949AB] text-sm tracking-[0.3em] uppercase mb-4 font-medium"
-          >
-            Trân trọng kính mời
-          </motion.p>
+          <div className="flex items-center justify-center gap-4 mb-4">
+             <div className="w-10 h-px bg-gradient-to-r from-transparent to-white/40" />
+             <p className="text-white/80 text-xs tracking-[0.3em] uppercase font-medium">
+               Trân trọng kính mời
+             </p>
+             <div className="w-10 h-px bg-gradient-to-l from-transparent to-white/40" />
+           </div>
 
-          <motion.h1
+          <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.6, duration: 0.8 }}
-            className="text-4xl md:text-5xl font-light mb-4 tracking-wide text-gray-800"
-            style={{ fontFamily: "serif" }}
+            className="mb-6 flex justify-center relative"
           >
-            {eventConfig.title}
-          </motion.h1>
+            {/* Glow for text image */}
+            <div className="absolute -inset-4 bg-white/5 blur-xl rounded-full" />
+            <Image
+              src="/text.png"
+              alt={eventConfig.title}
+              width={400}
+              height={100}
+              className="relative max-w-full h-auto drop-shadow-lg"
+              priority
+            />
+          </motion.div>
 
           <motion.p
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.7 }}
-            className="text-lg md:text-xl text-gray-500 mb-2"
+            className="text-lg md:text-xl text-white/90 mb-2"
           >
             {eventConfig.fullTitle}
           </motion.p>
@@ -173,7 +199,7 @@ export default function HomePage() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.8 }}
-            className="text-[#3949AB]/70 italic text-base mb-10"
+            className="text-[#8C9EFF] italic text-base mb-10"
             style={{ fontFamily: "serif" }}
           >
             &ldquo;{eventConfig.slogan}&rdquo;
@@ -184,7 +210,7 @@ export default function HomePage() {
             initial={{ scaleX: 0 }}
             animate={{ scaleX: 1 }}
             transition={{ delay: 0.9, duration: 0.8 }}
-            className="w-32 h-px bg-gradient-to-r from-transparent via-[#3949AB]/50 to-transparent mx-auto mb-8"
+            className="w-32 h-px bg-gradient-to-r from-transparent via-white/30 to-transparent mx-auto mb-8"
           />
 
           {/* Event Info - Compact with collapsible location */}
@@ -195,8 +221,8 @@ export default function HomePage() {
             className="space-y-3 mb-10"
           >
             {/* Date & Time */}
-            <div className="flex items-center justify-center gap-3 text-gray-600">
-              <Calendar className="w-4 h-4 text-[#3949AB] flex-shrink-0" />
+            <div className="flex items-center justify-center gap-3 text-white/90">
+              <Calendar className="w-4 h-4 text-[#8C9EFF] flex-shrink-0" />
               <span className="text-base">
                 {eventConfig.time} — {eventConfig.date}
               </span>
@@ -206,14 +232,14 @@ export default function HomePage() {
             <div>
               <button
                 onClick={() => setShowLocation(!showLocation)}
-                className="flex items-center justify-center gap-3 text-gray-600 mx-auto hover:text-[#3949AB] transition-colors"
+                className="flex items-center justify-center gap-3 text-white/90 mx-auto hover:text-[#8C9EFF] transition-colors"
               >
-                <MapPin className="w-4 h-4 text-[#3949AB] flex-shrink-0" />
+                <MapPin className="w-4 h-4 text-[#8C9EFF] flex-shrink-0" />
                 <span className="text-base">Xem địa điểm</span>
                 {showLocation ? (
-                  <ChevronUp className="w-4 h-4 text-[#3949AB]" />
+                  <ChevronUp className="w-4 h-4 text-[#8C9EFF]" />
                 ) : (
-                  <ChevronDown className="w-4 h-4 text-[#3949AB]" />
+                  <ChevronDown className="w-4 h-4 text-[#8C9EFF]" />
                 )}
               </button>
               
@@ -226,7 +252,7 @@ export default function HomePage() {
                     transition={{ duration: 0.3 }}
                     className="overflow-hidden"
                   >
-                    <p className="text-gray-500 text-sm mt-2 px-4 py-3 bg-gray-50 border-l-2 border-[#3949AB]/30">
+                    <p className="text-white/80 text-sm mt-2 px-4 py-3 bg-white/10 border-l-2 border-[#8C9EFF] rounded-r">
                       {eventConfig.location}
                     </p>
                   </motion.div>
@@ -235,8 +261,8 @@ export default function HomePage() {
             </div>
 
             {/* Email */}
-            <div className="flex items-center justify-center gap-3 text-gray-500">
-              <Mail className="w-4 h-4 text-[#3949AB]/70 flex-shrink-0" />
+            <div className="flex items-center justify-center gap-3 text-white/60">
+              <Mail className="w-4 h-4 text-[#8C9EFF] flex-shrink-0" />
               <span className="text-sm">{eventConfig.contactEmail}</span>
             </div>
           </motion.div>
@@ -248,14 +274,14 @@ export default function HomePage() {
             transition={{ delay: 1.1 }}
             className="space-y-3 w-full"
           >
-            <p className="text-gray-400 text-xs mb-3">
+            <p className="text-white/50 text-xs mb-3">
               Thành viên CLB tìm thiệp bằng MSSV
             </p>
             
             {/* Search Form - Full width */}
             <form onSubmit={handleSearch} className="flex gap-2 w-full">
               <div className="relative flex-1">
-                <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
+                <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-white/40" />
                 <input
                   type="text"
                   value={studentId}
@@ -264,20 +290,20 @@ export default function HomePage() {
                     setSearchError(null);
                   }}
                   placeholder="Nhập MSSV..."
-                  className="w-full pl-10 pr-4 py-3 border-2 border-gray-200 focus:border-[#3949AB] outline-none transition-colors"
+                  className="w-full pl-10 pr-4 py-3 bg-white/10 border-2 border-white/10 focus:border-[#8C9EFF] text-white placeholder-white/30 outline-none transition-colors rounded"
                 />
               </div>
               <button
                 type="submit"
                 disabled={isSearching}
-                className="px-5 py-3 bg-[#3949AB] text-white hover:bg-[#283593] transition-colors disabled:opacity-50 flex-shrink-0"
+                className="px-5 py-3 bg-[#3949AB] text-white hover:bg-[#283593] transition-colors disabled:opacity-50 flex-shrink-0 rounded shadow-lg border border-white/10"
               >
                 {isSearching ? <Loader2 className="w-5 h-5 animate-spin" /> : "Tìm"}
               </button>
             </form>
             
             {searchError && (
-              <p className="text-red-500 text-xs">{searchError}</p>
+              <p className="text-red-400 text-xs shadow-black drop-shadow-md">{searchError}</p>
             )}
 
             {/* Avatar Link - Same width as form */}
@@ -285,7 +311,7 @@ export default function HomePage() {
               href="https://khunghinh.net"
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center justify-center gap-2 w-full py-3 border-2 border-[#3949AB]/30 text-[#3949AB] hover:border-[#3949AB] hover:bg-[#3949AB]/5 transition-all"
+              className="flex items-center justify-center gap-2 w-full py-3 border-2 border-white/20 text-white/80 hover:border-[#8C9EFF] hover:text-[#8C9EFF] hover:bg-white/5 transition-all rounded"
             >
               <ExternalLink className="w-4 h-4" />
               <span className="text-sm">Tạo khung avatar chào mừng</span>
@@ -300,17 +326,17 @@ export default function HomePage() {
               transition={{ delay: 1.3 }}
               className="mt-8 space-y-3"
             >
-              <p className="text-gray-300 text-xs">[DEV MODE]</p>
+              <p className="text-white/30 text-xs">[DEV MODE]</p>
               <div className="flex gap-3">
                 <Link
                   href="/sinhnhat8/mytiendethuong"
-                  className="flex-1 py-3 bg-[#3949AB] text-white hover:bg-[#283593] transition-colors text-center text-sm"
+                  className="flex-1 py-3 bg-[#3949AB] text-white hover:bg-[#283593] transition-colors text-center text-sm rounded"
                 >
                   Thiệp mẫu
                 </Link>
                 <a
                   href={`mailto:${eventConfig.contactEmail}`}
-                  className="flex-1 py-3 border-2 border-[#3949AB]/30 text-[#3949AB] hover:border-[#3949AB] transition-all text-center text-sm"
+                  className="flex-1 py-3 border-2 border-white/20 text-white/80 hover:border-[#8C9EFF] transition-all text-center text-sm rounded"
                 >
                   Liên hệ
                 </a>

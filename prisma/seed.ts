@@ -9,36 +9,42 @@ const guests = [
   },
   {
     slug: "hndau",
+    salutation: "Đồng chí",
     fullName: "Huỳnh Nhật Đấu",
     studentId: null,
     position: "Phó chủ tịch HSV Khóa IV, Trưởng Ban cố vấn CLB",
   },
   {
     slug: "mytiendethuong",
+    salutation: "Đồng chí",
     fullName: "Mai Thị Mỹ Tiên",
     studentId: "CNTP2211061",
     position: "Thủ Quỹ, Ủy Viên CLB", // Will display studentId instead if null
   },
   {
     slug: "ntloc",
+    salutation: "Đồng chí",
     fullName: "Ngô Tấn Lộc",
     studentId: "QLCN2211021",
     position: "Chủ Nhiệm CLB",
   },
   {
     slug: "lvlinh",
+    salutation: "Đồng chí",
     fullName: "Lê Vi Linh",
     studentId: null, // External guest without studentId
     position: "Phó Chủ Nhiệm CLB",
   },
   {
     slug: "ntphat",
+    salutation: "Đồng chí",
     fullName: "Nguyễn Tấn Phát",
     studentId: null,
     position: "Phó Chủ Nhiệm CLB",
   },
   {
     slug: "ntdat",
+    salutation: "Đồng chí",
     fullName: "Nguyễn Thành Đạt",
     studentId: "HTTT2211003",
     position: "Phó Chủ Nhiệm CLB",
@@ -52,6 +58,7 @@ async function main() {
     await prisma.guestSN8.upsert({
       where: { slug: guest.slug },
       update: {
+        salutation: guest.salutation,
         fullName: guest.fullName,
         studentId: guest.studentId,
         position: guest.position,
