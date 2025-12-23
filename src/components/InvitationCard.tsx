@@ -272,34 +272,34 @@ export default function InvitationCard({
                 </div>
 
                 {/* Logos */}
-                <div className="flex justify-center items-center gap-2 md:gap-6 mb-8">
+                <div className="flex justify-center items-center gap-3 md:gap-6 mb-8">
                   <motion.div
                     whileHover={{ scale: 1.05 }}
-                    className="relative flex items-center justify-center w-[50px] h-[50px] md:w-[70px] md:h-[70px]"
+                    className="relative flex items-center justify-center w-[55px] h-[55px] md:w-[70px] md:h-[70px]"
                   >
                     <Image
                       src="/logo-doan.png"
                       alt="Logo Đoàn"
-                      width={60}
-                      height={60}
-                      className="object-contain drop-shadow-lg max-h-full max-w-full"
+                      width={70}
+                      height={70}
+                      className="object-contain drop-shadow-lg"
                     />
                   </motion.div>
                   <motion.div
                     whileHover={{ scale: 1.05 }}
-                    className="relative flex items-center justify-center w-[50px] h-[50px] md:w-[70px] md:h-[70px]"
+                    className="relative w-[55px] h-[55px] md:w-[70px] md:h-[70px]"
                   >
                     <Image
                       src="/logo-hoi.png"
                       alt="Logo Hội"
-                      width={60}
-                      height={60}
-                      className="object-contain drop-shadow-lg max-h-full max-w-full"
+                      width={70}
+                      height={70}
+                      className="rounded-full shadow-lg w-full h-full object-cover"
                     />
                   </motion.div>
                   <motion.div
                     whileHover={{ scale: 1.05 }}
-                    className="relative w-[50px] h-[50px] md:w-[70px] md:h-[70px]"
+                    className="relative w-[55px] h-[55px] md:w-[70px] md:h-[70px]"
                   >
                     <Image
                       src="/logo-ctut.png"
@@ -311,7 +311,7 @@ export default function InvitationCard({
                   </motion.div>
                   <motion.div
                     whileHover={{ scale: 1.05 }}
-                    className="relative w-[50px] h-[50px] md:w-[70px] md:h-[70px]"
+                    className="relative w-[55px] h-[55px] md:w-[70px] md:h-[70px]"
                   >
                     <Image
                       src="/logo-bookclub.png"
@@ -473,23 +473,23 @@ export default function InvitationCard({
                 {/* Logos with glow */}
                 <div className="flex justify-center items-center gap-3 md:gap-8 mb-10">
                    <div className="relative w-[60px] h-[60px] md:w-[90px] md:h-[90px] flex items-center justify-center">
-                    <div className="absolute -inset-2 bg-[#3949AB]/20 rounded-full blur-lg" />
+                    <div className="absolute -inset-3 bg-[#3949AB]/30 rounded-full blur-xl" />
                     <Image
                       src="/logo-doan.png"
                       alt="Logo Đoàn"
-                      width={80}
-                      height={80}
-                      className="relative object-contain drop-shadow-2xl max-h-full max-w-full"
+                      width={90}
+                      height={90}
+                      className="relative object-contain drop-shadow-2xl"
                     />
                   </div>
-                  <div className="relative w-[60px] h-[60px] md:w-[90px] md:h-[90px] flex items-center justify-center">
-                    <div className="absolute -inset-2 bg-[#3949AB]/20 rounded-full blur-lg" />
+                  <div className="relative w-[60px] h-[60px] md:w-[90px] md:h-[90px]">
+                    <div className="absolute -inset-3 bg-[#3949AB]/30 rounded-full blur-xl" />
                     <Image
                       src="/logo-hoi.png"
                       alt="Logo Hội"
-                      width={80}
-                      height={80}
-                      className="relative object-contain drop-shadow-2xl max-h-full max-w-full"
+                      width={90}
+                      height={90}
+                      className="relative rounded-full shadow-2xl ring-2 ring-white/20 w-full h-full object-cover"
                     />
                   </div>
                   <div className="relative w-[60px] h-[60px] md:w-[90px] md:h-[90px]">
@@ -519,7 +519,7 @@ export default function InvitationCard({
                 </p>
 
                 {/* Title image with colorful cloud effect */}
-                <div className="relative">
+                <div className="relative flex justify-center items-center">
                   {/* Colorful cloud glow behind */}
                   <motion.div
                     animate={{ 
