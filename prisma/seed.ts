@@ -8,6 +8,13 @@ const guests = [
     position: "Thành Viên CLB",
   },
   {
+    slug: "nphuy",
+    salutation: "Thầy ThS.",
+    fullName: "Nguyễn Phúc Huy",
+    studentId: null,
+    position: "Chủ tịch HSV Trường",
+  },
+  {
     slug: "hndau",
     salutation: "Đồng chí",
     fullName: "Huỳnh Nhật Đấu",

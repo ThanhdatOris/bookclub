@@ -272,29 +272,53 @@ export default function InvitationCard({
                 </div>
 
                 {/* Logos */}
-                <div className="flex justify-center gap-6 mb-8">
+                <div className="flex justify-center items-center gap-2 md:gap-6 mb-8">
                   <motion.div
                     whileHover={{ scale: 1.05 }}
-                    className="relative"
+                    className="relative flex items-center justify-center w-[50px] h-[50px] md:w-[70px] md:h-[70px]"
+                  >
+                    <Image
+                      src="/logo-doan.png"
+                      alt="Logo Đoàn"
+                      width={60}
+                      height={60}
+                      className="object-contain drop-shadow-lg max-h-full max-w-full"
+                    />
+                  </motion.div>
+                  <motion.div
+                    whileHover={{ scale: 1.05 }}
+                    className="relative flex items-center justify-center w-[50px] h-[50px] md:w-[70px] md:h-[70px]"
+                  >
+                    <Image
+                      src="/logo-hoi.png"
+                      alt="Logo Hội"
+                      width={60}
+                      height={60}
+                      className="object-contain drop-shadow-lg max-h-full max-w-full"
+                    />
+                  </motion.div>
+                  <motion.div
+                    whileHover={{ scale: 1.05 }}
+                    className="relative w-[50px] h-[50px] md:w-[70px] md:h-[70px]"
                   >
                     <Image
                       src="/logo-ctut.png"
                       alt="CTUT Logo"
                       width={70}
                       height={70}
-                      className="rounded-full shadow-lg"
+                      className="rounded-full shadow-lg w-full h-full object-cover"
                     />
                   </motion.div>
                   <motion.div
                     whileHover={{ scale: 1.05 }}
-                    className="relative"
+                    className="relative w-[50px] h-[50px] md:w-[70px] md:h-[70px]"
                   >
                     <Image
                       src="/logo-bookclub.png"
                       alt="BookClub Logo"
                       width={70}
                       height={70}
-                      className="rounded-full shadow-lg"
+                      className="rounded-full shadow-lg w-full h-full object-cover"
                     />
                   </motion.div>
                 </div>
@@ -447,25 +471,45 @@ export default function InvitationCard({
                 className="text-center max-w-2xl relative z-10"
               >
                 {/* Logos with glow */}
-                <div className="flex justify-center gap-8 mb-10">
-                  <div className="relative">
+                <div className="flex justify-center items-center gap-3 md:gap-8 mb-10">
+                   <div className="relative w-[60px] h-[60px] md:w-[90px] md:h-[90px] flex items-center justify-center">
+                    <div className="absolute -inset-2 bg-[#3949AB]/20 rounded-full blur-lg" />
+                    <Image
+                      src="/logo-doan.png"
+                      alt="Logo Đoàn"
+                      width={80}
+                      height={80}
+                      className="relative object-contain drop-shadow-2xl max-h-full max-w-full"
+                    />
+                  </div>
+                  <div className="relative w-[60px] h-[60px] md:w-[90px] md:h-[90px] flex items-center justify-center">
+                    <div className="absolute -inset-2 bg-[#3949AB]/20 rounded-full blur-lg" />
+                    <Image
+                      src="/logo-hoi.png"
+                      alt="Logo Hội"
+                      width={80}
+                      height={80}
+                      className="relative object-contain drop-shadow-2xl max-h-full max-w-full"
+                    />
+                  </div>
+                  <div className="relative w-[60px] h-[60px] md:w-[90px] md:h-[90px]">
                     <div className="absolute -inset-3 bg-[#3949AB]/30 rounded-full blur-xl" />
                     <Image
                       src="/logo-ctut.png"
                       alt="CTUT Logo"
                       width={90}
                       height={90}
-                      className="relative rounded-full shadow-2xl ring-2 ring-white/20"
+                      className="relative rounded-full shadow-2xl ring-2 ring-white/20 w-full h-full object-cover"
                     />
                   </div>
-                  <div className="relative">
+                  <div className="relative w-[60px] h-[60px] md:w-[90px] md:h-[90px]">
                     <div className="absolute -inset-3 bg-[#3949AB]/30 rounded-full blur-xl" />
                     <Image
                       src="/logo-bookclub.png"
                       alt="BookClub Logo"
                       width={90}
                       height={90}
-                      className="relative rounded-full shadow-2xl ring-2 ring-white/20"
+                      className="relative rounded-full shadow-2xl ring-2 ring-white/20 w-full h-full object-cover"
                     />
                   </div>
                 </div>

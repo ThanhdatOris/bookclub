@@ -135,26 +135,46 @@ export default function HomePage() {
             initial={{ opacity: 0, scale: 0.8 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ delay: 0.4, duration: 0.6 }}
-            className="flex justify-center items-center gap-6 mb-10"
+            className="flex justify-center items-center gap-3 md:gap-6 mb-10"
           >
-            <div className="relative">
+            <div className="relative w-[60px] h-[60px] md:w-[100px] md:h-[100px] flex items-center justify-center">
+              <div className="absolute -inset-2 bg-white/5 rounded-full blur-lg" />
+              <Image
+                src="/logo-doan.png"
+                alt="Logo Đoàn"
+                width={90}
+                height={90}
+                className="relative object-contain drop-shadow-lg max-h-full max-w-full"
+              />
+            </div>
+            <div className="relative w-[60px] h-[60px] md:w-[100px] md:h-[100px] flex items-center justify-center">
+              <div className="absolute -inset-2 bg-white/5 rounded-full blur-lg" />
+              <Image
+                src="/logo-hoi.png"
+                alt="Logo Hội"
+                width={90}
+                height={90}
+                className="relative object-contain drop-shadow-lg max-h-full max-w-full"
+              />
+            </div>
+            <div className="relative w-[60px] h-[60px] md:w-[100px] md:h-[100px]">
               <div className="absolute -inset-2 bg-white/10 rounded-full blur-lg" />
               <Image
                 src="/logo-ctut.png"
                 alt="CTUT Logo"
                 width={100}
                 height={100}
-                className="relative rounded-full shadow-lg"
+                className="relative rounded-full shadow-lg w-full h-full object-cover"
               />
             </div>
-            <div className="relative">
+            <div className="relative w-[60px] h-[60px] md:w-[100px] md:h-[100px]">
               <div className="absolute -inset-2 bg-white/10 rounded-full blur-lg" />
               <Image
                 src="/logo-bookclub.png"
                 alt="BookClub Logo"
                 width={100}
                 height={100}
-                className="relative rounded-full shadow-lg"
+                className="relative rounded-full shadow-lg w-full h-full object-cover"
               />
             </div>
           </motion.div>
