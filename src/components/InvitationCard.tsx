@@ -3,9 +3,9 @@
 import { eventConfig } from "@/lib/config";
 import { AnimatePresence, motion, useInView } from "framer-motion";
 import {
-  ChevronDown,
-  Volume2,
-  VolumeX
+    ChevronDown,
+    Volume2,
+    VolumeX
 } from "lucide-react";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
@@ -76,7 +76,7 @@ function AudioControl({ shouldPlay }: { shouldPlay: boolean }) {
 
   useEffect(() => {
     // Create audio element
-    const audio = new Audio("/audio/background-music.mp3");
+    const audio = new Audio("/audio/mix_1m52s (audio-joiner.com).mp3");
     audio.loop = true;
     audio.volume = 0;
     audioRef.current = audio;
