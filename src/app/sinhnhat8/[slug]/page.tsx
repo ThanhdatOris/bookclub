@@ -22,12 +22,16 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || "https://bookclub.io.vn";
   
+  const description = guest.salutation 
+    ? `Thiệp mời ${eventConfig.title} dành cho ${guest.salutation} ${guest.fullName}`
+    : `Thiệp mời ${eventConfig.title} dành cho ${guest.fullName}`;
+
   return {
     title: `Thiệp mời - ${guest.fullName} | ${eventConfig.fullTitle}`,
-    description: `Thiệp mời ${eventConfig.title} dành cho ${guest.fullName}`,
+    description,
     openGraph: {
       title: `${eventConfig.title} - ${eventConfig.fullTitle}`,
-      description: `Thiệp mời ${eventConfig.title} dành cho ${guest.fullName}`,
+      description,
       type: "website",
       url: `${baseUrl}/sinhnhat8/${slug}`,
       siteName: eventConfig.fullTitle,
@@ -43,7 +47,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     twitter: {
       card: "summary_large_image",
       title: `${eventConfig.title} - ${eventConfig.fullTitle}`,
-      description: `Thiệp mời ${eventConfig.title} dành cho ${guest.fullName}`,
+      description,
       images: [`${baseUrl}/og-image.png`],
     },
   };

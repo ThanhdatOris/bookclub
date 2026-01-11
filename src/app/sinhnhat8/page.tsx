@@ -1,6 +1,7 @@
 "use client";
 
 import Footer from "@/components/Footer";
+import WishesMarquee from "@/components/WishesMarquee";
 import { eventConfig } from "@/lib/config";
 import { AnimatePresence, motion } from "framer-motion";
 import { Calendar, ChevronDown, ChevronUp, ExternalLink, Loader2, Mail, MapPin, Search } from "lucide-react";
@@ -338,6 +339,7 @@ export default function HomePage() {
             </a>
           </motion.div>
 
+
           {/* Dev Buttons - Only show in development */}
           {isDev && (
             <motion.div
@@ -364,6 +366,11 @@ export default function HomePage() {
             </motion.div>
           )}
         </motion.div>
+      </section>
+
+      {/* Wishes Section */}
+      <section className="py-12 bg-[#3a3370] border-t border-white/5 relative">
+         <WishesMarquee />
       </section>
 
       <Footer />

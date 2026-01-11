@@ -3,9 +3,9 @@
 import { eventConfig } from "@/lib/config";
 import { AnimatePresence, motion, useInView } from "framer-motion";
 import {
-    ChevronDown,
-    Volume2,
-    VolumeX
+  ChevronDown,
+  Volume2,
+  VolumeX
 } from "lucide-react";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
@@ -702,33 +702,104 @@ export default function InvitationCard({
                       {!isTimelineActive ? (
                         <motion.button
                           key="explore-btn"
-                          initial={{ opacity: 0, y: 10 }}
-                          animate={{ opacity: 1, y: 0 }}
-                          exit={{ opacity: 0, y: -10, scale: 0.95 }}
-                          transition={{ duration: 0.3 }}
+                          initial={{ opacity: 0, scale: 0.8 }}
+                          animate={{ opacity: 1, scale: 1 }}
+                          exit={{ opacity: 0, scale: 0.5, rotate: 10 }}
+                          transition={{ duration: 0.5, type: "spring" }}
                           onClick={() => setIsTimelineActive(true)}
-                          whileHover={{ scale: 1.05 }}
+                          whileHover={{ scale: 1.02, boxShadow: "0 0 60px -15px rgba(100, 149, 237, 0.6)" }}
                           whileTap={{ scale: 0.98 }}
-                          className="group relative inline-flex items-center gap-3 px-6 py-3 bg-white text-[#3949AB] rounded-full shadow-lg hover:shadow-xl transition-all font-medium"
+                          className="group relative w-full max-w-md aspect-square mx-auto rounded-[2.5rem] shadow-2xl flex flex-col items-center justify-center border border-white/20 overflow-hidden bg-[#0a0a2a]"
                         >
-                          <span>Khám phá hành trình</span>
-                          <motion.div
-                            animate={{ y: [0, 3, 0] }}
-                            transition={{ duration: 1.5, repeat: Infinity }}
-                          >
-                            <ChevronDown className="w-4 h-4" />
-                          </motion.div>
+                          {/* Deep Space Background with Image */}
+                          <div className="absolute inset-0">
+                             <Image 
+                              src="/cosmos-bg.jpg" 
+                              alt="Cosmos" 
+                              fill 
+                              className="object-cover opacity-70 group-hover:scale-110 transition-transform duration-[1.5s]"
+                            />
+                            <div className="absolute inset-0 bg-gradient-to-br from-[#3949AB]/50 to-transparent mix-blend-overlay" />
+                          </div>
+
+                          {/* Randomized Stars Effect */}
+                          {[...Array(40)].map((_, i) => (
+                             <motion.div
+                               key={i}
+                               className="absolute rounded-full bg-white shadow-[0_0_8px_white]"
+                               style={{
+                                  width: Math.random() * 3 + 1 + 'px',
+                                  height: Math.random() * 3 + 1 + 'px',
+                                  top: Math.random() * 100 + '%',
+                                  left: Math.random() * 100 + '%',
+                                  opacity: Math.random() * 0.6 + 0.4
+                               }}
+                               animate={{ 
+                                  opacity: [0.2, 1, 0.2],
+                                  scale: [1, 1.5, 1],
+                               }}
+                               transition={{ 
+                                  duration: Math.random() * 2 + 1.5,
+                                  repeat: Infinity,
+                                  delay: Math.random() * 2
+                               }}
+                             />
+                          ))}
+
+                          {/* Shine Effect */}
+                          <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-white/5 to-transparent translate-x-[-200%] group-hover:translate-x-[200%] transition-transform duration-[2s] ease-in-out z-10" />
+
+                          {/* Main Content */}
+                          <div className="relative z-10 flex flex-col items-center gap-4 text-center p-6">
+                            <span className="text-sm md:text-base font-bold tracking-[0.4em] uppercase text-blue-100/80 whitespace-nowrap">
+                              Bấm để xem
+                            </span>
+                             <div className="w-16 h-[1px] bg-white/40" />
+                            <span className="text-3xl md:text-4xl font-bold font-serif italic text-white drop-shadow-xl leading-snug">
+                              Khám phá <br/> hành trình
+                            </span>
+                            
+                            <motion.div
+                              className="mt-4 p-3 rounded-full bg-white/10 backdrop-blur-md border border-white/20"
+                              animate={{ y: [0, 6, 0] }}
+                              transition={{ duration: 2, repeat: Infinity }}
+                            >
+                              <ChevronDown className="w-8 h-8 text-white" />
+                            </motion.div>
+                          </div>
+                          
+                          {/* Corner Accents - Scaled up */}
+                          <div className="absolute top-6 left-6 w-8 h-8 border-t-2 border-l-2 border-white/30 rounded-tl-xl" />
+                          <div className="absolute top-6 right-6 w-8 h-8 border-t-2 border-r-2 border-white/30 rounded-tr-xl" />
+                          <div className="absolute bottom-6 left-6 w-8 h-8 border-b-2 border-l-2 border-white/30 rounded-bl-xl" />
+                          <div className="absolute bottom-6 right-6 w-8 h-8 border-b-2 border-r-2 border-white/30 rounded-br-xl" />
                         </motion.button>
                       ) : (
-                        <motion.p
-                          key="hint-text"
-                          initial={{ opacity: 0, y: 10 }}
-                          animate={{ opacity: 1, y: 0 }}
-                          transition={{ duration: 0.4, delay: 0.1 }}
-                          className="text-white/50 text-sm"
-                        >
-                          Cuộn xuống để xem hành trình ↓
-                        </motion.p>
+                        <div className="flex flex-col items-center gap-4">
+                          <motion.p
+                            key="hint-text"
+                            initial={{ opacity: 0, y: 10 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            transition={{ duration: 0.4, delay: 0.1 }}
+                            className="text-white/50 text-sm"
+                          >
+                           Đang hiển thị hành trình...
+                          </motion.p>
+                          
+                          <motion.button
+                             key="collapse-btn"
+                             initial={{ opacity: 0, scale: 0.8 }}
+                             animate={{ opacity: 1, scale: 1 }}
+                             exit={{ opacity: 0, scale: 0.8 }}
+                             whileHover={{ scale: 1.1, backgroundColor: "rgba(255,255,255,0.2)" }}
+                             whileTap={{ scale: 0.95 }}
+                             onClick={() => setIsTimelineActive(false)}
+                             className="px-6 py-2 rounded-full border border-white/30 text-white/80 text-sm hover:text-white transition-colors bg-white/10 backdrop-blur-sm flex items-center gap-2"
+                          >
+                            <span>Thu gọn</span>
+                            <ChevronDown className="w-4 h-4 rotate-180" />
+                          </motion.button>
+                        </div>
                       )}
                     </AnimatePresence>
                     
