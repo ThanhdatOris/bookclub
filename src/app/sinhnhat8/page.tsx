@@ -329,7 +329,7 @@ export default function HomePage() {
 
             {/* Avatar Link - Same width as form */}
             <a
-              href="https://khunghinh.net"
+              href="https://khunghinh.net/p/kyniem8nambookclub"
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center justify-center gap-2 w-full py-3 border-2 border-white/20 text-white/80 hover:border-[#8C9EFF] hover:text-[#8C9EFF] hover:bg-white/5 transition-all rounded"
