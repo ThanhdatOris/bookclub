@@ -1,5 +1,5 @@
 import { eventConfig } from "@/lib/config";
-import { ArrowRight, BookOpen } from "lucide-react";
+import { ArrowRight, BookOpen, Landmark } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -21,10 +21,18 @@ export default function RootPage() {
           </span>
         </div>
         <nav>
-          <ul className="flex gap-6 text-sm text-gray-500">
+          <ul className="flex flex-wrap justify-end gap-x-4 gap-y-2 text-xs sm:text-sm text-gray-500">
             <li><Link href="#" className="hover:text-[#3949AB] transition-colors">Trang chủ</Link></li>
             <li><Link href="#" className="hover:text-[#3949AB] transition-colors">Giới thiệu</Link></li>
             <li><Link href="#" className="hover:text-[#3949AB] transition-colors">Hoạt động</Link></li>
+            <li>
+              <Link
+                href="/gioithieusach26"
+                className="font-medium text-[#3949AB] hover:text-[#283593] transition-colors"
+              >
+                Giới thiệu sách 26
+              </Link>
+            </li>
           </ul>
         </nav>
       </header>
@@ -61,6 +69,15 @@ export default function RootPage() {
               className="group flex items-center gap-2 px-8 py-4 bg-[#3949AB] text-white rounded-full font-medium shadow-lg hover:shadow-xl hover:bg-[#283593] transition-all transform hover:-translate-y-1"
             >
               <span>Tham gia sự kiện Sinh Nhật lần 8</span>
+              <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+            </Link>
+
+            <Link
+              href="/gioithieusach26"
+              className="group flex items-center gap-2 px-8 py-4 bg-[#1A237E] text-white rounded-full font-medium shadow-lg hover:shadow-xl hover:bg-[#111858] transition-all transform hover:-translate-y-1"
+            >
+              <Landmark className="w-5 h-5" />
+              <span>Khám phá Giới thiệu sách 26</span>
               <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
             </Link>
             
