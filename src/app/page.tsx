@@ -1,41 +1,12 @@
 import { eventConfig } from "@/lib/config";
 import { ArrowRight, BookOpen, Landmark } from "lucide-react";
-import Image from "next/image";
 import Link from "next/link";
+import HomeHeader from "@/components/HomeHeader";
 
 export default function RootPage() {
   return (
     <div className="min-h-screen bg-white flex flex-col">
-      {/* Header */}
-      <header className="py-6 px-6 flex justify-between items-center border-b border-gray-100">
-        <div className="flex items-center gap-3">
-          <Image
-            src="/logo-bookclub.png"
-            alt="BookClub Logo"
-            width={40}
-            height={40}
-            className="rounded-full"
-          />
-          <span className="font-medium text-gray-800 tracking-wide text-sm hidden md:block">
-            {eventConfig.fullTitle}
-          </span>
-        </div>
-        <nav>
-          <ul className="flex flex-wrap justify-end gap-x-4 gap-y-2 text-xs sm:text-sm text-gray-500">
-            <li><Link href="#" className="hover:text-[#3949AB] transition-colors">Trang chủ</Link></li>
-            <li><Link href="#" className="hover:text-[#3949AB] transition-colors">Giới thiệu</Link></li>
-            <li><Link href="#" className="hover:text-[#3949AB] transition-colors">Hoạt động</Link></li>
-            <li>
-              <Link
-                href="/gioithieusach26"
-                className="font-medium text-[#3949AB] hover:text-[#283593] transition-colors"
-              >
-                Giới thiệu sách 26
-              </Link>
-            </li>
-          </ul>
-        </nav>
-      </header>
+      <HomeHeader title={eventConfig.fullTitle} />
 
       {/* Main Content */}
       <main className="flex-1 flex flex-col items-center justify-center px-6 relative overflow-hidden">
@@ -66,19 +37,23 @@ export default function RootPage() {
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <Link
               href="/sinhnhat8"
-              className="group flex items-center gap-2 px-8 py-4 bg-[#3949AB] text-white rounded-full font-medium shadow-lg hover:shadow-xl hover:bg-[#283593] transition-all transform hover:-translate-y-1"
+              className="group flex w-full max-w-[360px] items-center justify-between gap-3 rounded-full bg-[#3949AB] px-6 py-4 text-[15px] font-medium text-white shadow-lg transition-all hover:-translate-y-1 hover:bg-[#283593] hover:shadow-xl sm:w-auto sm:max-w-none sm:px-8 sm:text-base"
             >
-              <span>Tham gia sự kiện Sinh Nhật lần 8</span>
-              <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+              <span className="min-w-0 flex-1 whitespace-nowrap text-center">
+                Sinh nhật lần 8
+              </span>
+              <ArrowRight className="h-5 w-5 shrink-0 transition-transform group-hover:translate-x-1" />
             </Link>
 
             <Link
               href="/gioithieusach26"
-              className="group flex items-center gap-2 px-8 py-4 bg-[#1A237E] text-white rounded-full font-medium shadow-lg hover:shadow-xl hover:bg-[#111858] transition-all transform hover:-translate-y-1"
+              className="group flex w-full max-w-[360px] items-center justify-between gap-3 rounded-full bg-[#1A237E] px-6 py-4 text-[15px] font-medium text-white shadow-lg transition-all hover:-translate-y-1 hover:bg-[#111858] hover:shadow-xl sm:w-auto sm:max-w-none sm:px-8 sm:text-base"
             >
-              <Landmark className="w-5 h-5" />
-              <span>Khám phá Giới thiệu sách 26</span>
-              <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+              <Landmark className="h-5 w-5 shrink-0" />
+              <span className="min-w-0 flex-1 whitespace-nowrap text-center">
+                Giới thiệu sách 26
+              </span>
+              <ArrowRight className="h-5 w-5 shrink-0 transition-transform group-hover:translate-x-1" />
             </Link>
             
             <a
