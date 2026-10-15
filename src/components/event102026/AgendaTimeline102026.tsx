@@ -2,6 +2,7 @@
 
 import { event102026Config } from "@/data/event102026";
 import { motion } from "framer-motion";
+import Link from "next/link";
 import {
   Award,
   BookOpen,
