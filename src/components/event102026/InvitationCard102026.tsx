@@ -85,8 +85,8 @@ export default function InvitationCard102026({ delegate }: InvitationCard102026P
             <div className="absolute top-1/4 -left-20 w-72 h-72 bg-blue-600/20 rounded-full blur-3xl pointer-events-none" />
             <div className="absolute bottom-1/4 -right-20 w-72 h-72 bg-pink-600/20 rounded-full blur-3xl pointer-events-none" />
 
-            {/* Back to Event Hub navigation */}
-            <div className="relative z-20 mb-4 max-w-md w-full px-2 flex justify-start">
+            {/* Back to Event Hub navigation - pinned to top */}
+            <div className="absolute top-4 sm:top-6 inset-x-0 z-30 max-w-md mx-auto px-4 flex justify-start">
               <Link
                 href="/102026"
                 className="inline-flex items-center gap-1.5 text-xs text-white/70 hover:text-white bg-white/10 hover:bg-white/15 px-3 py-1.5 rounded-full transition-colors backdrop-blur-sm"
@@ -232,13 +232,13 @@ export default function InvitationCard102026({ delegate }: InvitationCard102026P
             {/* ===================================================== */}
             {/* HERO SECTION                                          */}
             {/* ===================================================== */}
-            <section className="min-h-screen flex flex-col items-center justify-center px-4 py-16 relative overflow-hidden bg-gradient-to-b from-[#0b1021] via-[#151c4a] to-[#25103a] text-white">
+            <section className="min-h-screen flex flex-col items-center justify-center px-4 py-12 relative overflow-hidden bg-gradient-to-b from-[#0b1021] via-[#151c4a] to-[#25103a] text-white">
               {/* Radial glow background */}
               <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_35%,rgba(194,24,91,0.18),transparent_60%)]" />
               <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_80%,rgba(57,73,171,0.22),transparent_50%)]" />
 
-              {/* Navigation Back link */}
-              <div className="w-full max-w-3xl mb-4 relative z-20 flex justify-between items-center">
+              {/* Navigation Back link + Share button - pinned to top, independent of card centering */}
+              <div className="absolute top-4 sm:top-6 inset-x-0 z-30 max-w-3xl mx-auto px-4 flex justify-between items-center">
                 <Link
                   href="/102026"
                   className="inline-flex items-center gap-1.5 text-xs text-white/70 hover:text-white bg-white/10 hover:bg-white/15 px-3 py-1.5 rounded-full transition-colors backdrop-blur-sm"
@@ -249,7 +249,7 @@ export default function InvitationCard102026({ delegate }: InvitationCard102026P
 
                 <button
                   onClick={handleShareLink}
-                  className="inline-flex items-center gap-1 text-xs text-white/80 hover:text-white bg-white/10 px-3 py-1.5 rounded-full transition-colors"
+                  className="inline-flex items-center gap-1 text-xs text-white/80 hover:text-white bg-white/10 hover:bg-white/15 px-3 py-1.5 rounded-full transition-colors backdrop-blur-sm"
                 >
                   {copiedLink ? (
                     <>
@@ -265,7 +265,8 @@ export default function InvitationCard102026({ delegate }: InvitationCard102026P
                 </button>
               </div>
 
-              <div className="text-center max-w-2xl relative z-10 w-full">
+              {/* Centered content from logos to scroll indicator */}
+              <div className="text-center max-w-2xl relative z-10 w-full flex flex-col items-center my-auto pt-14 pb-2">
                 {/* 4 Logos */}
                 <motion.div
                   initial={{ opacity: 0, scale: 0.8 }}
@@ -365,12 +366,6 @@ export default function InvitationCard102026({ delegate }: InvitationCard102026P
                         {line}
                       </p>
                     ))}
-                  </div>
-
-                  <div className="mt-4 pt-3 border-t border-white/10 flex items-center justify-center gap-2 text-xs text-white/60 font-mono">
-                    <span>18h00 • Thứ Hai, 19/10/2026</span>
-                    <span>&bull;</span>
-                    <span>Hội trường A (HTA)</span>
                   </div>
                 </div>
 

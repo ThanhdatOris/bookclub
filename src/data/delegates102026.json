@@ -48,5 +48,15 @@
     "position": "Chánh Văn phòng Hội Sinh viên Trường",
     "role": "Chánh Văn phòng Hội Sinh viên Trường",
     "gender": "male"
+  },
+  {
+    "id": 6,
+    "slug": "thanh-vien",
+    "aliases": ["thanhvien", "thanh-vien", "tv", "member", "members", "clb", "bookclub", "6"],
+    "salutation": "Thân mời",
+    "fullName": "Thành viên CLB Sách CTUT",
+    "position": "Toàn thể Thành viên & Cộng tác viên, Tân thành viên khóa mới, CLB Sinh viên Yêu thích Sách Trường ĐH Kỹ thuật - Công nghệ Cần Thơ",
+    "role": "Thành viên Câu lạc bộ",
+    "gender": "male"
   }
 ]
