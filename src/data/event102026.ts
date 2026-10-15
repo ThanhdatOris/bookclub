@@ -66,7 +66,7 @@ export const event102026Config: Event102026Config = {
     "HỌP MẶT TỔNG KẾT HOẠT ĐỘNG NĂM HỌC 2025–2026, CHÀO ĐÓN TÂN THÀNH VIÊN NĂM HỌC 2026–2027 VÀ CHÀO MỪNG NGÀY PHỤ NỮ VIỆT NAM 20/10",
   occasion:
     "Kỷ niệm 96 năm Ngày thành lập Hội Liên hiệp Phụ nữ Việt Nam (20/10/1930 – 20/10/2026)",
-  organization: "CLB Sinh viên Yêu thích Sách - BOOKS CTUT",
+  organization: "CLB Sinh viên Yêu thích Sách",
   school: "Trường Đại học Kỹ thuật - Công nghệ Cần Thơ",
   date: "19/10/2026",
   dateFormatted: "Thứ Hai, ngày 19 tháng 10 năm 2026",

@@ -121,7 +121,7 @@ export default function Venue102026() {
               <p className="text-xs text-indigo-700 font-medium mt-0.5">
                 {event102026Config.room}
               </p>
-              <p className="text-xs text-gray-500 mt-1 leading-relaxed">
+              <p className="text-xs text-gray-500 mt-1 leading-relaxed text-balance">
                 {event102026Config.address}
               </p>
             </div>

@@ -50,10 +50,10 @@ export default function Calendar102026() {
             </div>
           </div>
 
-          <p className="mt-2 text-2xl font-bold tracking-wide font-serif relative z-10">
+          <p className="mt-2 text-2xl font-bold tracking-wide font-serif relative z-10 whitespace-nowrap">
             Tháng 10 / 2026
           </p>
-          <p className="text-xs text-white/80 mt-0.5 tracking-wider relative z-10">
+          <p className="text-xs text-white/80 mt-0.5 tracking-wider relative z-10 whitespace-nowrap">
             Thứ Hai, ngày 19 tháng 10 năm 2026
           </p>
         </div>
