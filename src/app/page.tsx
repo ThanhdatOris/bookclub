@@ -43,7 +43,18 @@ export default function RootPage() {
             và xây dựng cộng đồng sinh viên năng động.
           </p>
 
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+          <div className="flex flex-col sm:flex-row flex-wrap items-center justify-center gap-4">
+            <Link
+              href="/102026"
+              className="group flex w-full max-w-[360px] items-center justify-between gap-3 rounded-full border border-pink-400/30 bg-gradient-to-r from-[#C2185B] to-[#3949AB] px-6 py-4 text-[15px] font-semibold text-white shadow-[0_18px_42px_rgba(194,24,91,0.35)] transition-all hover:-translate-y-1 hover:shadow-[0_22px_52px_rgba(194,24,91,0.45)] sm:w-auto sm:max-w-none sm:px-8 sm:text-base"
+            >
+              <CalendarDays className="h-5 w-5 shrink-0" />
+              <span className="min-w-0 flex-1 whitespace-nowrap text-center">
+                Họp mặt 10/2026
+              </span>
+              <ArrowRight className="h-5 w-5 shrink-0 transition-transform group-hover:translate-x-1" />
+            </Link>
+
             <Link
               href="/sinhnhat8"
               className="group flex w-full max-w-[360px] items-center justify-between gap-3 rounded-full border border-white/16 bg-[#6474E8] px-6 py-4 text-[15px] font-semibold text-white shadow-[0_18px_42px_rgba(38,52,160,0.34)] transition-all hover:-translate-y-1 hover:bg-[#7282F2] hover:shadow-[0_22px_52px_rgba(38,52,160,0.42)] sm:w-auto sm:max-w-none sm:px-8 sm:text-base"

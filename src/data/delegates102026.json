@@ -1,0 +1,52 @@
+[
+  {
+    "id": 1,
+    "slug": "nguyen-hoang-vien",
+    "aliases": ["nhvien", "viennh", "1"],
+    "salutation": "Thầy ThS.",
+    "fullName": "Nguyễn Hoàng Viện",
+    "position": "Ủy viên Ban Chấp hành Thành đoàn Cần Thơ, Bí thư Đoàn Trường, Phó Trưởng phòng Kiểm tra – Pháp chế và Triển khai Chiến lược và Truyền thông",
+    "role": "Đại biểu chỉ đạo chương trình",
+    "gender": "male"
+  },
+  {
+    "id": 2,
+    "slug": "nguyen-phuc-huy",
+    "aliases": ["nphuy", "huynp", "2"],
+    "salutation": "Thầy ThS.",
+    "fullName": "Nguyễn Phúc Huy",
+    "position": "Ủy viên Ban Chấp hành Hội Sinh viên Việt Nam thành phố Cần Thơ, Phó Bí thư Đoàn Trường, Chủ tịch Hội Sinh viên Trường",
+    "role": "Đại biểu Đoàn - Hội Trường",
+    "gender": "male"
+  },
+  {
+    "id": 3,
+    "slug": "chau-mieu-thanh",
+    "aliases": ["cmthanh", "thanhcm", "3"],
+    "salutation": "Cô ThS.",
+    "fullName": "Châu Miêu Thanh",
+    "position": "Ủy viên Ban Thường vụ Đoàn Trường, Phó Chủ tịch Thường trực Hội Sinh viên Trường, Chủ nhiệm Ủy ban Kiểm tra Hội Sinh viên Trường",
+    "role": "Đại biểu Đoàn - Hội Trường",
+    "gender": "female"
+  },
+  {
+    "id": 4,
+    "slug": "huynh-nhat-dau",
+    "aliases": ["hndau", "dauhnd", "4"],
+    "salutation": "Kỹ Sư",
+    "fullName": "Huỳnh Nhật Đấu",
+    "position": "Cố vấn Công tác Hội và phong trào Sinh viên Trường",
+    "role": "Cố vấn Công tác Hội và phong trào Sinh viên Trường",
+    "gender": "male"
+  },
+  {
+    "id": 5,
+    "slug": "nguyen-quang-vinh",
+    "aliases": ["nqvinh", "vinhnq", "5"],
+    "salutation": "Đồng chí",
+    "fullName": "Nguyễn Quang Vinh",
+    "position": "Chánh Văn phòng Hội Sinh viên Trường",
+    "role": "Chánh Văn phòng Hội Sinh viên Trường",
+    "gender": "male"
+  }
+]

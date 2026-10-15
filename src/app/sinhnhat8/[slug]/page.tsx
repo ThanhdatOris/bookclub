@@ -2,7 +2,7 @@ import InvitationCard from "@/components/InvitationCard";
 import { eventConfig } from "@/lib/config";
 import prisma from "@/lib/db";
 import { Metadata } from "next";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -10,6 +10,11 @@ interface PageProps {
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
+  if (slug === "102026") {
+    return {
+      title: "Họp mặt Tổng kết & Chào đón tân thành viên 10/2026 | BookClub CTUT",
+    };
+  }
   const guest = await prisma.guestSN8.findUnique({
     where: { slug },
   });
@@ -55,6 +60,10 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
 export default async function GuestPage({ params }: PageProps) {
   const { slug } = await params;
+
+  if (slug === "102026") {
+    redirect("/102026");
+  }
 
   const guest = await prisma.guestSN8.findUnique({
     where: { slug },
