@@ -13,6 +13,7 @@ import {
   Bookmark,
   BookOpen,
   Check,
+  ChevronDown,
   ChevronRight,
   Crown,
   Eye,
@@ -60,6 +61,8 @@ export default function CrosswordGame102026() {
   const [isPlayingDrumroll, setIsPlayingDrumroll] = useState(false);
   const [timerSeconds, setTimerSeconds] = useState<number | null>(null);
   const [timerActive, setTimerActive] = useState(false);
+  const [showMcToolsMenu, setShowMcToolsMenu] = useState(false);
+  const mcMenuRef = useRef<HTMLDivElement | null>(null);
 
   // Background Music Ref
   const bgAudioRef = useRef<HTMLAudioElement | null>(null);
@@ -84,6 +87,21 @@ export default function CrosswordGame102026() {
       bgAudioRef.current.muted = isMuted;
     }
   }, [isMuted]);
+
+  // Close MC tools menu when clicking outside
+  useEffect(() => {
+    const handleClickOutside = (e: MouseEvent) => {
+      if (mcMenuRef.current && !mcMenuRef.current.contains(e.target as Node)) {
+        setShowMcToolsMenu(false);
+      }
+    };
+    if (showMcToolsMenu) {
+      document.addEventListener("mousedown", handleClickOutside);
+    }
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
+  }, [showMcToolsMenu]);
 
   // Ensure fresh clean game session on load: clear stale progress from localStorage
   useEffect(() => {
@@ -265,7 +283,7 @@ export default function CrosswordGame102026() {
     if (e) e.preventDefault();
     const normalized = normalizeCrosswordAnswer(keywordGuess);
     if (normalized === crossword102026Data.verticalKeywordRaw) {
-      solveAllKeyword();
+      solveKeywordOnly();
     } else {
       soundManager.playWrong();
       setKeywordError(true);
@@ -273,6 +291,27 @@ export default function CrosswordGame102026() {
     }
   };
 
+  // Option A: Only reveal vertical keyword letters, keeping unopened rows unopened for further gameplay
+  const solveKeywordOnly = () => {
+    if (isPlayingDrumroll) {
+      soundManager.stopDrumroll();
+      setIsPlayingDrumroll(false);
+    }
+    setTimerActive(false);
+    soundManager.playVictory();
+    setIsKeywordSolved(true);
+    const allRowIds = crossword102026Data.rows.map((r) => r.id);
+    // Open all 12 key letters on the vertical column
+    setRevealedKeyLetters(allRowIds);
+    // Keep revealedRows as-is without revealing unanswered questions
+    setShowKeywordModal(false);
+    setKeywordGuess("");
+    setKeywordError(false);
+    setShowCelebration(true);
+    saveProgress(revealedRows, allRowIds, true);
+  };
+
+  // Force reveal all rows + keyword (used by MC "Mở hết" button or celebration modal)
   const solveAllKeyword = () => {
     if (isPlayingDrumroll) {
       soundManager.stopDrumroll();
@@ -371,6 +410,14 @@ export default function CrosswordGame102026() {
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [hasStarted, activeRowId, isPlayingDrumroll]);
+
+  // Calculated Game & Stage Progress Stats
+  const totalRows = crossword102026Data.rows.length;
+  const solvedRowsCount = revealedRows.length;
+  const revealedKeysCount = crossword102026Data.rows.filter(
+    (r) => revealedRows.includes(r.id) || revealedKeyLetters.includes(r.id)
+  ).length;
+  const progressPercent = Math.round((solvedRowsCount / totalRows) * 100);
 
   return (
     <div className="min-h-screen lg:h-screen lg:max-h-screen w-full bg-[#050814] text-white selection:bg-pink-500 selection:text-white relative overflow-x-hidden lg:overflow-hidden font-sans flex flex-col justify-between">
@@ -557,81 +604,115 @@ export default function CrosswordGame102026() {
       </div>
 
       {/* ============================================================ */}
-      {/* COMPACT STAGE CONTROL HEADER WITH MC SOUNDBOARD               */}
+      {/* OPTIMIZED BALANCED 3-CLUSTER STAGE CONTROL HEADER            */}
       {/* ============================================================ */}
-      <header className="shrink-0 z-40 bg-[#050814]/95 backdrop-blur-md border-b border-white/10 px-3 sm:px-6 py-2.5">
-        <div className="w-full flex flex-wrap items-center justify-between gap-2.5">
-          {/* Left: Back & Title */}
-          <div className="flex items-center gap-3">
+      <header className="h-14 sm:h-16 shrink-0 z-40 bg-[#050814]/95 backdrop-blur-md border-b border-white/10 px-2 sm:px-4 lg:px-6">
+        <div className="w-full h-full flex items-center justify-between gap-1.5 sm:gap-3 flex-nowrap">
+          {/* ================= CLUSTER 1 (LEFT): BRAND & STAGE BADGE ================= */}
+          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
             <Link
               href="/102026"
               onClick={() => soundManager.playClick()}
-              className="inline-flex items-center gap-1.5 text-xs text-white/75 hover:text-white bg-white/10 hover:bg-white/15 px-3 py-1.5 rounded-full transition-colors shrink-0"
+              className="inline-flex items-center gap-1.5 text-xs text-white/80 hover:text-white bg-white/10 hover:bg-white/15 px-2.5 sm:px-3 py-1.5 rounded-full transition-all shrink-0 border border-white/10"
               title="Quay lại trang sự kiện"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
-              <span className="hidden sm:inline font-medium">Sự kiện</span>
+              <span className="hidden md:inline font-medium">Sự kiện</span>
             </Link>
 
-            <div>
-              <div className="flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-pink-500 animate-ping" />
-                <h1 className="text-sm sm:text-base md:text-lg font-black font-serif text-white tracking-wide uppercase">
-                  Ô CHỮ BÍ MẬT 20/10
-                </h1>
-                <span className="hidden md:inline-block text-[11px] font-semibold text-pink-300/80 bg-pink-500/10 border border-pink-400/20 px-2 py-0.5 rounded-full">
-                  Màn Chiếu Sân Khấu HTA
-                </span>
+            <div className="flex items-center gap-2">
+              <span className="w-2 h-2 rounded-full bg-pink-500 animate-ping shrink-0" />
+              <h1 className="text-xs sm:text-sm md:text-base font-black font-serif text-white tracking-wide uppercase whitespace-nowrap">
+                Ô CHỮ BÍ MẬT 20/10
+              </h1>
+              <span className="hidden xl:inline-block text-[10px] font-semibold text-pink-300/90 bg-pink-500/10 border border-pink-400/20 px-2 py-0.5 rounded-full whitespace-nowrap">
+                Sân Khấu HT.A
+              </span>
+            </div>
+          </div>
+
+          {/* ================= CLUSTER 2 (CENTER): KEYWORD & PROGRESS BANNER ================= */}
+          <div className="flex items-center justify-center min-w-0 mx-1 sm:mx-2">
+            <div className="flex items-center gap-1.5 sm:gap-2.5 px-2 sm:px-3 py-1 rounded-2xl bg-gradient-to-r from-amber-500/15 via-pink-500/10 to-indigo-500/15 border border-amber-400/30 shadow-lg shadow-amber-500/5">
+              {/* Crown & Progress Label */}
+              <div className="flex items-center gap-1.5 shrink-0">
+                <div className="relative">
+                  <Crown className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-amber-300 drop-shadow-[0_0_8px_rgba(251,191,36,0.6)]" />
+                  {isKeywordSolved && (
+                    <span className="absolute -top-1 -right-1 w-2 h-2 rounded-full bg-amber-400 animate-ping" />
+                  )}
+                </div>
+                <div className="hidden lg:flex flex-col items-start leading-none gap-0.5">
+                  <span className="text-[10px] font-black text-amber-200 tracking-wider uppercase">
+                    TỪ KHÓA DỌC
+                  </span>
+                  <span className="text-[9px] font-mono font-bold text-amber-300/80">
+                    {solvedRowsCount}/{totalRows} HÀNG ({progressPercent}%)
+                  </span>
+                </div>
+              </div>
+
+              {/* Progress counter pill for medium screens */}
+              <span className="hidden sm:inline-block lg:hidden text-[10px] font-mono font-black text-amber-300 bg-amber-400/15 px-1.5 py-0.5 rounded border border-amber-400/30 shrink-0">
+                {solvedRowsCount}/{totalRows}
+              </span>
+
+              {/* 12 Keyword Letter Blocks (sm+) */}
+              <div className="hidden sm:flex items-center gap-0.5 sm:gap-1 font-mono font-black text-xs">
+                {isKeywordSolved ? (
+                  <motion.div
+                    initial={{ scale: 0.9, opacity: 0 }}
+                    animate={{ scale: [1, 1.03, 1], opacity: 1 }}
+                    transition={{ repeat: Infinity, duration: 2.5 }}
+                    className="flex items-center gap-1.5 px-2.5 py-0.5 rounded-lg bg-gradient-to-r from-amber-500/30 via-pink-500/30 to-amber-500/30 border border-amber-300/50 shadow-[0_0_15px_rgba(251,191,36,0.3)]"
+                  >
+                    <Sparkles className="w-3 h-3 text-amber-300 animate-spin" style={{ animationDuration: "6s" }} />
+                    <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-yellow-100 to-amber-300 font-black tracking-widest text-xs sm:text-sm font-serif">
+                      {crossword102026Data.verticalKeyword}
+                    </span>
+                    <Sparkles className="w-3 h-3 text-amber-300 animate-spin" style={{ animationDuration: "6s" }} />
+                  </motion.div>
+                ) : (
+                  crossword102026Data.rows.map((row) => {
+                    const isRevealed =
+                      revealedRows.includes(row.id) || revealedKeyLetters.includes(row.id);
+                    return (
+                      <span
+                        key={row.id}
+                        title={`Chữ số ${row.id}: ${isRevealed ? row.keyLetter : "Chưa mở"}`}
+                        className={`w-4.5 sm:w-5 md:w-5.5 h-6 sm:h-6.5 rounded flex items-center justify-center text-[10px] sm:text-xs transition-all select-none ${
+                          isRevealed
+                            ? "bg-gradient-to-t from-amber-500 via-amber-400 to-yellow-300 text-gray-950 font-black shadow-md shadow-amber-400/40 ring-1 ring-amber-200 scale-105"
+                            : "bg-white/[0.08] text-white/30 border border-white/15"
+                        }`}
+                      >
+                        {isRevealed ? row.keyLetter : "?"}
+                      </span>
+                    );
+                  })
+                )}
+              </div>
+
+              {/* Mobile View Summary (< sm) */}
+              <div className="flex sm:hidden items-center gap-1 font-mono text-[11px] font-bold text-amber-200">
+                {isKeywordSolved ? (
+                  <span className="text-amber-300 font-serif font-black">{crossword102026Data.verticalKeyword}</span>
+                ) : (
+                  <span>{solvedRowsCount}/{totalRows} câu ({revealedKeysCount}/12 chữ)</span>
+                )}
               </div>
             </div>
           </div>
 
-          {/* Center: Stage Vertical Keyword Display Banner */}
-          <div className="flex items-center gap-2 px-3 py-1.5 rounded-2xl bg-gradient-to-r from-amber-500/15 via-pink-500/15 to-indigo-500/15 border border-amber-400/30">
-            <Crown className="w-4 h-4 text-amber-300 shrink-0" />
-            <span className="text-xs sm:text-sm font-bold text-amber-200 hidden sm:inline">
-              TỪ KHÓA DỌC:
-            </span>
-            <div className="flex items-center gap-1 font-mono font-black text-xs sm:text-sm">
-              {isKeywordSolved ? (
-                <motion.span
-                  initial={{ scale: 0.9 }}
-                  animate={{ scale: [1, 1.05, 1] }}
-                  transition={{ repeat: Infinity, duration: 2 }}
-                  className="text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-pink-300 to-yellow-200 font-extrabold tracking-wider"
-                >
-                  {crossword102026Data.verticalKeyword}
-                </motion.span>
-              ) : (
-                crossword102026Data.rows.map((row) => {
-                  const isRevealed =
-                    revealedRows.includes(row.id) || revealedKeyLetters.includes(row.id);
-                  return (
-                    <span
-                      key={row.id}
-                      className={`w-5 sm:w-6 h-6 rounded flex items-center justify-center text-xs transition-all ${
-                        isRevealed
-                          ? "bg-amber-400 text-gray-950 font-black shadow-sm"
-                          : "bg-white/10 text-white/30 border border-white/15"
-                      }`}
-                    >
-                      {isRevealed ? row.keyLetter : "?"}
-                    </span>
-                  );
-                })
-              )}
-            </div>
-          </div>
-
-          {/* Right: Stage Action Buttons & MC Soundboard */}
-          <div className="flex items-center gap-1.5 sm:gap-2">
-            {/* MC SFX Soundboard Quick Buttons */}
-            <div className="flex items-center gap-1 bg-white/5 p-1 rounded-full border border-white/10">
+          {/* ================= CLUSTER 3 (RIGHT): MC SOUNDBOARD & CONTROLS ================= */}
+          <div className="flex items-center gap-1 sm:gap-2 shrink-0">
+            {/* Inline MC Soundboard on Desktop (lg+) */}
+            <div className="hidden lg:flex items-center gap-1 bg-white/5 p-1 rounded-full border border-white/10">
               {/* Drumroll */}
               <button
                 type="button"
                 onClick={toggleDrumroll}
-                className={`px-2.5 py-1 rounded-full text-xs font-bold transition-all flex items-center gap-1 ${
+                className={`px-2.5 py-1 rounded-full text-xs font-bold transition-all flex items-center gap-1 cursor-pointer ${
                   isPlayingDrumroll
                     ? "bg-amber-400 text-gray-950 font-black shadow-md shadow-amber-400/50 animate-pulse"
                     : "text-amber-300/80 hover:text-amber-200 hover:bg-white/10"
@@ -646,7 +727,7 @@ export default function CrosswordGame102026() {
               <button
                 type="button"
                 onClick={triggerApplause}
-                className="px-2.5 py-1 rounded-full text-xs font-bold text-emerald-300/80 hover:text-emerald-200 hover:bg-white/10 transition-all flex items-center gap-1 active:scale-95"
+                className="px-2.5 py-1 rounded-full text-xs font-bold text-emerald-300/80 hover:text-emerald-200 hover:bg-white/10 transition-all flex items-center gap-1 active:scale-95 cursor-pointer"
                 title="Phím [A]: Phát tiếng vỗ tay rộn rã cổ vũ"
               >
                 <span>👏</span>
@@ -657,79 +738,193 @@ export default function CrosswordGame102026() {
               <button
                 type="button"
                 onClick={triggerConfettiBurst}
-                className="px-2.5 py-1 rounded-full text-xs font-bold text-pink-300 hover:text-pink-100 hover:bg-pink-500/20 transition-all flex items-center gap-1 active:scale-95"
+                className="px-2.5 py-1 rounded-full text-xs font-bold text-pink-300 hover:text-pink-100 hover:bg-pink-500/20 transition-all flex items-center gap-1 active:scale-95 cursor-pointer"
                 title="Phím [C]: Bắn pháo giấy sân khấu hai góc"
               >
                 <PartyPopper className="w-3 h-3 text-pink-400" />
-                <span className="hidden xl:inline text-[11px]">Bắn pháo</span>
+                <span className="hidden xl:inline text-[11px]">Pháo</span>
               </button>
             </div>
 
-            {/* Guess Keyword Button */}
+            {/* Dropdown MC Soundboard for Tablets & Small Screens (< lg) */}
+            <div className="relative lg:hidden" ref={mcMenuRef}>
+              <button
+                type="button"
+                onClick={() => setShowMcToolsMenu((prev) => !prev)}
+                className={`px-2.5 py-1.5 rounded-full text-xs font-bold transition-all flex items-center gap-1 border cursor-pointer ${
+                  isPlayingDrumroll || showMcToolsMenu
+                    ? "bg-pink-600/30 border-pink-400/60 text-pink-200"
+                    : "bg-white/10 hover:bg-white/15 border-white/15 text-white/80"
+                }`}
+                title="Bảng hiệu ứng MC Sân khấu"
+              >
+                <PartyPopper className="w-3.5 h-3.5 text-pink-400" />
+                <span className="text-[11px]">MC</span>
+                <ChevronDown className="w-3 h-3 opacity-70" />
+              </button>
+
+              <AnimatePresence>
+                {showMcToolsMenu && (
+                  <motion.div
+                    initial={{ opacity: 0, y: 8, scale: 0.95 }}
+                    animate={{ opacity: 1, y: 0, scale: 1 }}
+                    exit={{ opacity: 0, y: 8, scale: 0.95 }}
+                    transition={{ duration: 0.15 }}
+                    className="absolute right-0 top-full mt-2 w-52 bg-[#0c132c]/98 backdrop-blur-xl border border-pink-400/30 rounded-2xl p-2 shadow-2xl z-50 flex flex-col gap-1.5 text-white"
+                  >
+                    <div className="text-[10px] font-mono uppercase text-pink-300/80 font-bold px-2 py-0.5">
+                      Hiệu ứng sân khấu
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={() => {
+                        toggleDrumroll();
+                      }}
+                      className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-bold transition-colors cursor-pointer ${
+                        isPlayingDrumroll
+                          ? "bg-amber-400 text-gray-950"
+                          : "hover:bg-white/10 text-amber-200"
+                      }`}
+                    >
+                      <span className="flex items-center gap-2">
+                        <span>🥁</span>
+                        <span>Trống dồn hồi hộp</span>
+                      </span>
+                      <span className="font-mono text-[10px] opacity-60">[D]</span>
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => {
+                        triggerApplause();
+                      }}
+                      className="w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-bold hover:bg-white/10 text-emerald-300 transition-colors cursor-pointer"
+                    >
+                      <span className="flex items-center gap-2">
+                        <span>👏</span>
+                        <span>Vỗ tay cổ vũ</span>
+                      </span>
+                      <span className="font-mono text-[10px] opacity-60">[A]</span>
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => {
+                        triggerConfettiBurst();
+                      }}
+                      className="w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-bold hover:bg-white/10 text-pink-300 transition-colors cursor-pointer"
+                    >
+                      <span className="flex items-center gap-2">
+                        <PartyPopper className="w-3.5 h-3.5 text-pink-400" />
+                        <span>Bắn pháo hoa giấy</span>
+                      </span>
+                      <span className="font-mono text-[10px] opacity-60">[C]</span>
+                    </button>
+
+                    <div className="border-t border-white/10 my-0.5" />
+
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setShowMcToolsMenu(false);
+                        solveAllKeyword();
+                      }}
+                      className="w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-bold hover:bg-indigo-900/60 text-indigo-300 transition-colors cursor-pointer"
+                    >
+                      <span className="flex items-center gap-2">
+                        <Zap className="w-3.5 h-3.5 text-amber-300" />
+                        <span>Mở toàn bộ ô chữ</span>
+                      </span>
+                      <span className="font-mono text-[10px] opacity-60">MC</span>
+                    </button>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
+
+            {/* Primary Action: Guess Keyword Button */}
             <button
+              type="button"
               onClick={() => {
                 soundManager.playClick();
                 setShowKeywordModal(true);
               }}
-              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-gradient-to-r from-amber-500 via-rose-500 to-pink-600 hover:from-amber-400 hover:to-pink-500 text-white font-extrabold text-xs rounded-full shadow-lg shadow-pink-500/25 active:scale-95 transition-all"
+              className="inline-flex items-center gap-1 sm:gap-1.5 px-3 sm:px-3.5 py-1.5 bg-gradient-to-r from-amber-500 via-rose-500 to-pink-600 hover:from-amber-400 hover:to-pink-500 text-white font-black text-xs sm:text-xs rounded-full shadow-lg shadow-pink-500/25 active:scale-95 transition-all shrink-0 cursor-pointer"
             >
               <Trophy className="w-3.5 h-3.5 text-yellow-200" />
-              <span>Đoán từ khóa</span>
+              <span className="hidden min-[420px]:inline">Đoán từ khóa</span>
             </button>
 
-            {/* Quick solve all for MC */}
+            {/* Quick Solve All for MC (Desktop only 2xl) */}
             <button
+              type="button"
               onClick={solveAllKeyword}
-              className="hidden 2xl:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-indigo-950 hover:bg-indigo-900 border border-indigo-400/30 text-xs text-indigo-200 hover:text-white transition-colors"
+              className="hidden 2xl:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-indigo-950 hover:bg-indigo-900 border border-indigo-400/30 text-xs text-indigo-200 hover:text-white transition-colors cursor-pointer shrink-0"
               title="Mở toàn bộ ô chữ cho sân khấu"
             >
               <Zap className="w-3 h-3 text-amber-300" />
               <span>Mở hết</span>
             </button>
 
-            {/* Background Music Toggle */}
-            <button
-              onClick={toggleMusic}
-              className={`p-1.5 rounded-full border transition-colors ${
-                isMusicPlaying
-                  ? "bg-pink-500/25 border-pink-400/60 text-pink-300 shadow-md shadow-pink-500/20"
-                  : "bg-white/5 hover:bg-white/10 border-white/10 text-white/50 hover:text-white"
-              }`}
-              title={isMusicPlaying ? "Tắt nhạc nền (Game Loop)" : "Bật nhạc nền (Game Loop)"}
-            >
-              <Music2 className={`w-4 h-4 ${isMusicPlaying ? "text-pink-300 animate-pulse" : ""}`} />
-            </button>
+            {/* Unified System Controls Pill */}
+            <div className="flex items-center gap-0.5 bg-white/5 p-0.5 rounded-full border border-white/10 shrink-0">
+              {/* Background Music Toggle */}
+              <button
+                type="button"
+                onClick={toggleMusic}
+                className={`p-1.5 rounded-full border transition-all cursor-pointer ${
+                  isMusicPlaying
+                    ? "bg-pink-500/25 border-pink-400/60 text-pink-300 shadow-md shadow-pink-500/20"
+                    : "border-transparent text-white/50 hover:text-white hover:bg-white/10"
+                }`}
+                title={isMusicPlaying ? "Tắt nhạc nền (Game Loop)" : "Bật nhạc nền (Game Loop)"}
+              >
+                <Music2 className={`w-3.5 h-3.5 sm:w-4 sm:h-4 ${isMusicPlaying ? "text-pink-300 animate-pulse" : ""}`} />
+              </button>
 
-            {/* Sound Toggle (SFX) */}
-            <button
-              onClick={() => setIsMuted(!isMuted)}
-              className={`p-1.5 rounded-full border transition-colors ${
-                isMuted
-                  ? "bg-rose-500/20 border-rose-400/40 text-rose-300"
-                  : "bg-white/5 hover:bg-white/10 border-white/10 text-white/70 hover:text-white"
-              }`}
-              title={isMuted ? "Phím [M]: Bật âm thanh hiệu ứng (SFX)" : "Phím [M]: Tắt âm thanh hiệu ứng (SFX)"}
-            >
-              {isMuted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4 text-emerald-400" />}
-            </button>
+              {/* Sound Toggle (SFX) */}
+              <button
+                type="button"
+                onClick={() => setIsMuted(!isMuted)}
+                className={`p-1.5 rounded-full border transition-all cursor-pointer ${
+                  isMuted
+                    ? "bg-rose-500/20 border-rose-400/40 text-rose-300"
+                    : "border-transparent text-white/70 hover:text-white hover:bg-white/10"
+                }`}
+                title={isMuted ? "Phím [M]: Bật âm thanh hiệu ứng (SFX)" : "Phím [M]: Tắt âm thanh hiệu ứng (SFX)"}
+              >
+                {isMuted ? (
+                  <VolumeX className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+                ) : (
+                  <Volume2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-emerald-400" />
+                )}
+              </button>
 
-            {/* Fullscreen */}
-            <button
-              onClick={toggleFullscreen}
-              className="p-1.5 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 text-white/70 hover:text-white transition-colors"
-              title="Phím [F]: Bật/Tắt toàn màn hình máy chiếu"
-            >
-              {isFullscreen ? <Minimize2 className="w-4 h-4" /> : <Maximize2 className="w-4 h-4" />}
-            </button>
+              {/* Fullscreen */}
+              <button
+                type="button"
+                onClick={toggleFullscreen}
+                className="p-1.5 rounded-full hover:bg-white/10 border border-transparent text-white/70 hover:text-white transition-colors cursor-pointer"
+                title="Phím [F]: Bật/Tắt toàn màn hình máy chiếu"
+              >
+                {isFullscreen ? (
+                  <Minimize2 className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+                ) : (
+                  <Maximize2 className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+                )}
+              </button>
 
-            {/* Reset */}
-            <button
-              onClick={handleResetGame}
-              className="p-1.5 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 text-white/70 hover:text-white transition-colors"
-              title="Làm mới trò chơi"
-            >
-              <RotateCcw className="w-4 h-4" />
-            </button>
+              {/* Reset */}
+              <button
+                type="button"
+                onClick={handleResetGame}
+                className="p-1.5 rounded-full hover:bg-white/10 border border-transparent text-white/70 hover:text-white transition-colors cursor-pointer"
+                title="Làm mới trò chơi"
+              >
+                <RotateCcw className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+              </button>
+            </div>
           </div>
         </div>
       </header>
@@ -1250,6 +1445,19 @@ export default function CrosswordGame102026() {
               exit={{ opacity: 0, scale: 0.85, y: 25 }}
               className="bg-gradient-to-br from-indigo-950 via-[#181135] to-pink-950 border-2 border-pink-400/50 rounded-3xl p-5 sm:p-9 max-w-lg w-full text-center shadow-2xl relative"
             >
+              {/* Top-Right Close Button */}
+              <button
+                type="button"
+                onClick={() => {
+                  soundManager.playClick();
+                  setShowCelebration(false);
+                }}
+                className="absolute top-4 right-4 p-2 rounded-full text-white/60 hover:text-white bg-white/10 hover:bg-white/20 transition-colors z-20 cursor-pointer"
+                title="Đóng thông báo"
+              >
+                <X className="w-5 h-5" />
+              </button>
+
               <div className="w-16 h-16 sm:w-20 sm:h-20 mx-auto rounded-full bg-gradient-to-tr from-amber-400 to-rose-500 flex items-center justify-center text-white shadow-2xl shadow-pink-500/50 mb-3 sm:mb-4 animate-bounce">
                 <Award className="w-8 h-8 sm:w-10 sm:h-10 text-yellow-100" />
               </div>
@@ -1277,21 +1485,48 @@ export default function CrosswordGame102026() {
                 </p>
               </div>
 
-              <p className="text-xs sm:text-sm text-blue-100/90 leading-relaxed max-w-sm mx-auto mb-5 text-balance">
+              <p className="text-xs sm:text-sm text-blue-100/90 leading-relaxed max-w-sm mx-auto mb-4 text-balance">
                 Nhân dịp kỷ niệm Ngày Phụ nữ Việt Nam 20/10, BookClub CTUT trân trọng gửi ngàn đóa hoa và những lời chúc tốt đẹp nhất đến toàn thể quý Thầy Cô giáo nữ, quý chị và các bạn nữ sinh viên!
               </p>
 
-              <div className="flex justify-center pt-1">
+              {revealedRows.length < totalRows && (
+                <div className="mb-4 px-3.5 py-2.5 rounded-2xl bg-amber-400/15 border border-amber-400/30 text-amber-200 text-xs font-medium leading-relaxed">
+                  Đã mở toàn bộ cột dọc! Hiện còn <strong className="text-amber-300 font-bold">{totalRows - revealedRows.length} hàng ngang</strong> chưa giải. MC có thể tiếp tục cho khán giả giao lưu hoặc chọn mở hết bên dưới.
+                </div>
+              )}
+
+              {/* Action Buttons: Close / Continue playing vs Open all */}
+              <div className="flex flex-col sm:flex-row items-center justify-center gap-2.5 pt-1">
                 <button
+                  type="button"
                   onClick={() => {
                     soundManager.playClick();
                     setShowCelebration(false);
                   }}
-                  className="py-3 px-8 rounded-full bg-gradient-to-r from-pink-500 via-rose-500 to-amber-500 hover:from-pink-400 hover:to-amber-400 text-white font-black text-xs sm:text-sm uppercase tracking-wider shadow-xl shadow-pink-500/40 hover:shadow-pink-500/60 transition-all active:scale-95 whitespace-nowrap cursor-pointer flex items-center gap-2"
+                  className="w-full sm:w-auto py-3 px-5 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-white font-bold text-xs sm:text-sm transition-all active:scale-95 cursor-pointer flex items-center justify-center gap-2"
                 >
-                  <Sparkles className="w-4 h-4 text-yellow-200" />
-                  <span>Xem bảng ô chữ hoàn chỉnh</span>
+                  <X className="w-4 h-4 text-white/70" />
+                  <span>
+                    {revealedRows.length < totalRows
+                      ? "Tiếp tục"
+                      : "Đóng thông báo"}
+                  </span>
                 </button>
+
+                {revealedRows.length < totalRows && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      soundManager.playClick();
+                      solveAllKeyword();
+                      setShowCelebration(false);
+                    }}
+                    className="w-full sm:w-auto py-3 px-6 rounded-full bg-gradient-to-r from-pink-500 via-rose-500 to-amber-500 hover:from-pink-400 hover:to-amber-400 text-white font-black text-xs sm:text-sm uppercase tracking-wider shadow-xl shadow-pink-500/40 hover:shadow-pink-500/60 transition-all active:scale-95 whitespace-nowrap cursor-pointer flex items-center justify-center gap-2"
+                  >
+                    <Sparkles className="w-4 h-4 text-yellow-200" />
+                    <span>Mở toàn bộ 12 hàng ngang</span>
+                  </button>
+                )}
               </div>
             </motion.div>
           </div>
