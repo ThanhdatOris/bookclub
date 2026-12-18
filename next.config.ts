@@ -3,6 +3,30 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   /* config options here */
   reactCompiler: true,
+  async redirects() {
+    return [
+      {
+        source: "/sinhnhat8",
+        destination: "/events/sinhnhat8",
+        permanent: true,
+      },
+      {
+        source: "/sinhnhat8/:path*",
+        destination: "/events/sinhnhat8/:path*",
+        permanent: true,
+      },
+      {
+        source: "/102026",
+        destination: "/events/102026",
+        permanent: true,
+      },
+      {
+        source: "/102026/:path*",
+        destination: "/events/102026/:path*",
+        permanent: true,
+      },
+    ];
+  },
   async rewrites() {
     const zones = [
       {
@@ -10,6 +34,12 @@ const nextConfig: NextConfig = {
         origin:
           process.env.GIOITHIEUSACH26_ORIGIN ??
           "https://bookclub-gtsach-26.vercel.app",
+      },
+      {
+        slug: "sinhnhat9",
+        origin:
+          process.env.SINHNHAT9_ORIGIN ??
+          "https://bookclub-sinhnhat9.vercel.app",
       },
       {
         slug: "vanthinh",

@@ -56,7 +56,7 @@ export default function InvitationCard102026({ delegate }: InvitationCard102026P
   };
 
   const handleShareLink = () => {
-    const url = `${window.location.origin}/102026/${delegate.slug}`;
+    const url = `${window.location.origin}/events/102026/${delegate.slug}`;
     navigator.clipboard.writeText(url).then(() => {
       setCopiedLink(true);
       setTimeout(() => setCopiedLink(false), 2500);
@@ -88,7 +88,7 @@ export default function InvitationCard102026({ delegate }: InvitationCard102026P
             {/* Back to Event Hub navigation - pinned to top */}
             <div className="absolute top-4 sm:top-6 inset-x-0 z-30 max-w-md mx-auto px-4 flex justify-start">
               <Link
-                href="/102026"
+                href="/events/102026"
                 className="inline-flex items-center gap-1.5 text-xs text-white/70 hover:text-white bg-white/10 hover:bg-white/15 px-3 py-1.5 rounded-full transition-colors backdrop-blur-sm"
               >
                 <ArrowLeft className="w-3.5 h-3.5" />
@@ -240,7 +240,7 @@ export default function InvitationCard102026({ delegate }: InvitationCard102026P
               {/* Navigation Back link + Share button - pinned to top, independent of card centering */}
               <div className="absolute top-4 sm:top-6 inset-x-0 z-30 max-w-3xl mx-auto px-4 flex justify-between items-center">
                 <Link
-                  href="/102026"
+                  href="/events/102026"
                   className="inline-flex items-center gap-1.5 text-xs text-white/70 hover:text-white bg-white/10 hover:bg-white/15 px-3 py-1.5 rounded-full transition-colors backdrop-blur-sm"
                 >
                   <ArrowLeft className="w-3.5 h-3.5" />

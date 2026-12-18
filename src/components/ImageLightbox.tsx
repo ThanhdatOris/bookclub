@@ -383,7 +383,7 @@ export default function ImageLightbox({
               transition={{ type: "tween", duration: isDragging ? 0 : 0.2 }}
             >
               <Image
-                src={`/timeline/${currentImage.src}`}
+                src={`/events/sinhnhat8/timeline/${currentImage.src}`}
                 alt={`Năm ${currentImage.year} - Ảnh ${currentImage.index + 1}`}
                 fill
                 className="object-contain pointer-events-none"

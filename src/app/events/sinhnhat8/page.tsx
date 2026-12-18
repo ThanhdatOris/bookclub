@@ -40,7 +40,7 @@ export default function HomePage() {
       }
 
       // Redirect to guest's invitation page
-      router.push(`/sinhnhat8/${data.guest.slug}`);
+      router.push(`/events/sinhnhat8/${data.guest.slug}`);
     } catch {
       setSearchError("Có lỗi xảy ra, vui lòng thử lại");
     } finally {
@@ -198,7 +198,7 @@ export default function HomePage() {
             {/* Glow for text image */}
             <div className="absolute -inset-4 bg-white/5 blur-xl rounded-full" />
             <Image
-              src="/text.png"
+              src="/events/sinhnhat8/text.png"
               alt={eventConfig.title}
               width={400}
               height={100}
@@ -351,7 +351,7 @@ export default function HomePage() {
               <p className="text-white/30 text-xs">[DEV MODE]</p>
               <div className="flex gap-3">
                 <Link
-                  href="/sinhnhat8/mytiendethuong"
+                  href="/events/sinhnhat8/mytiendethuong"
                   className="flex-1 py-3 bg-[#3949AB] text-white hover:bg-[#283593] transition-colors text-center text-sm rounded"
                 >
                   Thiệp mẫu

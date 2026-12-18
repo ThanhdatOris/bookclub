@@ -76,7 +76,7 @@ function AudioControl({ shouldPlay }: { shouldPlay: boolean }) {
 
   useEffect(() => {
     // Create audio element
-    const audio = new Audio("/audio/mix_1m52s (audio-joiner.com).mp3");
+    const audio = new Audio("/events/sinhnhat8/audio/bg-music.mp3");
     audio.loop = true;
     audio.volume = 0;
     audioRef.current = audio;
@@ -542,7 +542,7 @@ export default function InvitationCard({
                     <div className="w-[300px] h-[60px] bg-white/10 rounded animate-pulse" />
                   </div>
                   <Image
-                    src="/text.png"
+                    src="/events/sinhnhat8/text.png"
                     alt={eventConfig.title}
                     width={400}
                     height={100}
@@ -714,7 +714,7 @@ export default function InvitationCard({
                           {/* Deep Space Background with Image */}
                           <div className="absolute inset-0">
                              <Image 
-                              src="/cosmos-bg.jpg" 
+                              src="/events/sinhnhat8/cosmos-bg.jpg" 
                               alt="Cosmos" 
                               fill 
                               className="object-cover opacity-70 group-hover:scale-110 transition-transform duration-[1.5s]"

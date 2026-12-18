@@ -10,11 +10,11 @@ export const metadata: Metadata = {
     title: `${event102026Config.title} - ${event102026Config.organization}`,
     description: `Thiệp mời ${event102026Config.fullTitle} - ${event102026Config.timeFormatted}`,
     type: "website",
-    url: `${baseUrl}/102026`,
+    url: `${baseUrl}/events/102026`,
     siteName: event102026Config.organization,
     images: [
       {
-        url: `${baseUrl}/og-102026.png?v=20261019`,
+        url: `${baseUrl}/events/102026/og-image.png?v=20261019`,
         width: 1200,
         height: 630,
         alt: event102026Config.fullTitle,
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: `${event102026Config.title} - ${event102026Config.organization}`,
     description: `Thiệp mời ${event102026Config.fullTitle} - ${event102026Config.timeFormatted}`,
-    images: [`${baseUrl}/og-102026.png?v=20261019`],
+    images: [`${baseUrl}/events/102026/og-image.png?v=20261019`],
   },
 };
 

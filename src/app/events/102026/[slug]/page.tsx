@@ -25,11 +25,11 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       title,
       description,
       type: "website",
-      url: `${baseUrl}/102026/${slug}`,
+      url: `${baseUrl}/events/102026/${slug}`,
       siteName: event102026Config.organization,
       images: [
         {
-          url: `${baseUrl}/og-102026.png?v=20261019`,
+          url: `${baseUrl}/events/102026/og-image.png?v=20261019`,
           width: 1200,
           height: 630,
           alt: event102026Config.fullTitle,
@@ -40,7 +40,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       card: "summary_large_image",
       title,
       description,
-      images: [`${baseUrl}/og-102026.png?v=20261019`],
+      images: [`${baseUrl}/events/102026/og-image.png?v=20261019`],
     },
   };
 }

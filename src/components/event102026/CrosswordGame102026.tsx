@@ -69,7 +69,7 @@ export default function CrosswordGame102026() {
 
   // Background Music setup
   useEffect(() => {
-    const audio = new Audio("/audio/xtremefreddy-game-music-loop-7-145285.mp3");
+    const audio = new Audio("/events/102026/audio/game-music.mp3");
     audio.loop = true;
     audio.volume = 0.25;
     bgAudioRef.current = audio;
@@ -611,7 +611,7 @@ export default function CrosswordGame102026() {
           {/* ================= CLUSTER 1 (LEFT): BRAND & STAGE BADGE ================= */}
           <div className="flex items-center gap-2 sm:gap-3 shrink-0">
             <Link
-              href="/102026"
+              href="/events/102026"
               onClick={() => soundManager.playClick()}
               className="inline-flex items-center gap-1.5 text-xs text-white/80 hover:text-white bg-white/10 hover:bg-white/15 px-2.5 sm:px-3 py-1.5 rounded-full transition-all shrink-0 border border-white/10"
               title="Quay lại trang sự kiện"

@@ -89,7 +89,7 @@ export default function NotFound() {
           </Link>
           
           <Link
-            href="/sinhnhat8"
+            href="/events/sinhnhat8"
             className="flex items-center justify-center gap-2 px-8 py-3.5 bg-white text-[#3949AB] border border-[#3949AB]/30 rounded-full hover:bg-[#3949AB]/5 transition-all group"
           >
             <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />

@@ -21,7 +21,7 @@ export default function Event102026HubPage() {
 
     const found = findDelegate(searchQuery.trim());
     if (found) {
-      router.push(`/102026/${found.slug}`);
+      router.push(`/events/102026/${found.slug}`);
     } else {
       setSearchError("Không tìm thấy thông tin đại biểu. Vui lòng kiểm tra lại họ tên hoặc mã mời.");
     }

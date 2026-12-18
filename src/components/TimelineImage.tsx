@@ -60,7 +60,7 @@ export default function TimelineImage({
       ) : (
         <>
           <Image
-            src={`/timeline/${src}`}
+            src={`/events/sinhnhat8/timeline/${src}`}
             alt={alt}
             fill
             className={`object-cover transition-all duration-500 ${

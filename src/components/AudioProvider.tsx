@@ -38,7 +38,7 @@ export function AudioProvider({ children }: AudioProviderProps) {
 
   const playBgMusic = useCallback(() => {
     if (!bgMusicRef.current) {
-      bgMusicRef.current = new Audio("/audio/mix_1m52s (audio-joiner.com).mp3");
+      bgMusicRef.current = new Audio("/events/sinhnhat8/audio/bg-music.mp3");
       bgMusicRef.current.loop = true;
       bgMusicRef.current.volume = 0.3;
     }

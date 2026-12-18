@@ -38,7 +38,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       title: `${eventConfig.title} - ${eventConfig.fullTitle}`,
       description,
       type: "website",
-      url: `${baseUrl}/sinhnhat8/${slug}`,
+      url: `${baseUrl}/events/sinhnhat8/${slug}`,
       siteName: eventConfig.fullTitle,
       images: [
         {
@@ -62,7 +62,7 @@ export default async function GuestPage({ params }: PageProps) {
   const { slug } = await params;
 
   if (slug === "102026") {
-    redirect("/102026");
+    redirect("/events/102026");
   }
 
   const guest = await prisma.guestSN8.findUnique({

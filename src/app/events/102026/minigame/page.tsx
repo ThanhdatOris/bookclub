@@ -12,10 +12,10 @@ export const metadata: Metadata = {
     description:
       "Minigame giải ô chữ 12 hàng ngang tìm từ khóa bí mật 20/10 cùng CLB Sinh viên Yêu thích Sách CTUT.",
     type: "website",
-    url: `${baseUrl}/102026/minigame`,
+    url: `${baseUrl}/events/102026/minigame`,
     images: [
       {
-        url: `${baseUrl}/og-102026.png?v=20261019`,
+        url: `${baseUrl}/events/102026/og-image.png?v=20261019`,
         width: 1200,
         height: 630,
         alt: "Trò chơi ô chữ 20/10 BookClub CTUT",
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
     title: "Trò Chơi Ô Chữ Bí Mật 20/10 - BookClub CTUT",
     description:
       "Minigame giải ô chữ 12 hàng ngang tìm từ khóa bí mật 20/10 cùng CLB Sinh viên Yêu thích Sách CTUT.",
-    images: [`${baseUrl}/og-102026.png?v=20261019`],
+    images: [`${baseUrl}/events/102026/og-image.png?v=20261019`],
   },
 };
 
