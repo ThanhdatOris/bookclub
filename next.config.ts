@@ -4,22 +4,43 @@ const nextConfig: NextConfig = {
   /* config options here */
   reactCompiler: true,
   async rewrites() {
-    const gioiThieuSachOrigin =
-      process.env.GIOITHIEUSACH26_ORIGIN ??
-      "https://bookclub-gtsach-26.vercel.app";
-
-    const origin = gioiThieuSachOrigin.replace(/\/$/, "");
-
-    return [
+    const zones = [
       {
-        source: "/gioithieusach26",
-        destination: `${origin}/gioithieusach26`,
+        slug: "gioithieusach26",
+        origin:
+          process.env.GIOITHIEUSACH26_ORIGIN ??
+          "https://bookclub-gtsach-26.vercel.app",
       },
       {
-        source: "/gioithieusach26/:path*",
-        destination: `${origin}/gioithieusach26/:path*`,
+        slug: "vanthinh",
+        origin:
+          process.env.VANTHINH_ORIGIN ?? "https://bookclub-vanthinh.vercel.app",
+      },
+      {
+        slug: "hoangkha",
+        origin:
+          process.env.HOANGKHA_ORIGIN ?? "https://bookclub-hoangkha.vercel.app",
+      },
+      {
+        slug: "minhtri",
+        origin:
+          process.env.MINHTRI_ORIGIN ?? "https://bookclub-minhtri.vercel.app",
       },
     ];
+
+    return zones.flatMap(({ slug, origin }) => {
+      const normalizedOrigin = origin.replace(/\/$/, "");
+      return [
+        {
+          source: `/${slug}`,
+          destination: `${normalizedOrigin}/${slug}`,
+        },
+        {
+          source: `/${slug}/:path*`,
+          destination: `${normalizedOrigin}/${slug}/:path*`,
+        },
+      ];
+    });
   },
   images: {
     formats: ['image/avif', 'image/webp'],
