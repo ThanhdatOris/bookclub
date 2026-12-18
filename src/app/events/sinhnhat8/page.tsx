@@ -1,7 +1,7 @@
 "use client";
 
 import Footer from "@/components/Footer";
-import WishesMarquee from "@/components/WishesMarquee";
+import WishesMarquee from "@/components/sinhnhat8/WishesMarquee";
 import { eventConfig } from "@/lib/config";
 import { AnimatePresence, motion } from "framer-motion";
 import { Calendar, ChevronDown, ChevronUp, ExternalLink, Loader2, Mail, MapPin, Search } from "lucide-react";

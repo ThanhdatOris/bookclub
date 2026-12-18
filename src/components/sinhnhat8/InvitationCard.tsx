@@ -9,9 +9,9 @@ import {
 } from "lucide-react";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
-import ConfettiEffect from "./ConfettiEffect";
+import ConfettiEffect from "@/components/ConfettiEffect";
 import EventCalendar from "./EventCalendar";
-import Footer from "./Footer";
+import Footer from "@/components/Footer";
 import RSVPForm from "./RSVPForm";
 import VenueLocation from "./VenueLocation";
 import YearTimeline from "./YearTimeline";

@@ -1,4 +1,4 @@
-import InvitationCard from "@/components/InvitationCard";
+import InvitationCard from "@/components/sinhnhat8/InvitationCard";
 import { eventConfig } from "@/lib/config";
 import prisma from "@/lib/db";
 import { Metadata } from "next";
